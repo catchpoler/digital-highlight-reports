@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Project Highlight Reports — Hampshire Hospitals NHS FT</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pptxgenjs/3.12.0/pptxgen.bundle.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#003087;--mid:#005EB8;--light:#41B6E6;--aqua:#00A9CE;
+  --green:#007F3B;--amber:#ED8B00;--red:#DA291C;
+  --ink:#0D1B2E;--slate:#3A5169;--muted:#6B849A;
+  --border:#D8E8F5;--bg:#EDF2F8;--card:#FFFFFF;--strip:#F4F8FC;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+body{font-family:'Figtree',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;font-size:15px;}
+
+/* ── TOPBAR ── */
+.topbar{background:var(--blue);color:white;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.2);}
+.topbar-inner{display:flex;align-items:center;padding:0 16px;height:52px;gap:10px;}
+.nhs{background:white;color:var(--blue);font-weight:800;font-size:14px;padding:2px 7px;border-radius:3px;flex-shrink:0;}
+.topbar-title{font-size:13px;font-weight:600;opacity:.9;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.topbar-actions{display:flex;gap:6px;flex-shrink:0;}
+.t-btn{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);color:white;border-radius:8px;padding:6px 10px;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;}
+.t-btn-green{background:#2ea86e;color:white;border-color:transparent;}
+
+/* ── TABS ── */
+.tab-nav{background:var(--blue);display:flex;border-top:1px solid rgba(255,255,255,.12);position:sticky;top:52px;z-index:99;}
+.tab-btn{flex:1;padding:10px 4px;font-family:inherit;font-size:11px;font-weight:700;color:rgba(255,255,255,.55);background:transparent;border:none;cursor:pointer;border-bottom:3px solid transparent;transition:all .15s;text-align:center;}
+.tab-btn.active{color:white;border-bottom-color:var(--light);}
+
+/* ── VIEWS ── */
+.view{display:none;}.view.active{display:block;}
+
+/* ── DASHBOARD ── */
+.dash-header{background:var(--blue);padding:14px 16px;}
+.dash-header h1{font-family:'Playfair Display',serif;font-size:18px;color:white;margin-bottom:10px;}
+.dash-period-sel{width:100%;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:8px;color:white;font-family:inherit;font-size:13px;padding:7px 10px;outline:none;-webkit-appearance:none;appearance:none;}
+.dash-period-sel option{color:var(--ink);background:white;}
+.dash-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:10px 12px 4px;}
+.stat-card{background:var(--card);border-radius:10px;padding:10px 12px;text-align:center;box-shadow:0 1px 6px rgba(0,48,135,.07);}
+.stat-num{font-size:24px;font-weight:800;line-height:1;}
+.stat-num.green{color:var(--green);}.stat-num.amber{color:var(--amber);}.stat-num.red{color:var(--red);}.stat-num.total{color:var(--blue);}
+.stat-lbl{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-top:3px;}
+.dash-filter-row{display:flex;gap:6px;padding:8px 12px;overflow-x:auto;}
+.dash-filter-row::-webkit-scrollbar{display:none;}
+.df-btn{padding:5px 12px;border-radius:20px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;border:1.5px solid var(--border);background:white;color:var(--muted);white-space:nowrap;transition:all .15s;}
+.df-btn.active{border-color:var(--mid);background:var(--mid);color:white;}
+.df-btn.g.active{border-color:var(--green);background:var(--green);}
+.df-btn.a.active{border-color:var(--amber);background:var(--amber);}
+.df-btn.r.active{border-color:var(--red);background:var(--red);}
+.dash-grid{padding:0 12px 12px;display:flex;flex-direction:column;gap:8px;}
+.dash-card{background:var(--card);border-radius:12px;padding:12px 14px;display:flex;align-items:center;gap:12px;box-shadow:0 1px 6px rgba(0,48,135,.07);cursor:pointer;border-left:4px solid transparent;}
+.dash-card.green{border-left-color:var(--green);}.dash-card.amber{border-left-color:var(--amber);}.dash-card.red{border-left-color:var(--red);}.dash-card.none{border-left-color:#c8d8e8;}
+.dc-rag{width:36px;height:36px;border-radius:8px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;}
+.dc-rag.green{background:#d6f0e2;color:var(--green);}.dc-rag.amber{background:#fdeece;color:#9a5800;}.dc-rag.red{background:#fde0de;color:var(--red);}.dc-rag.none{background:var(--strip);color:var(--muted);}
+.dc-body{flex:1;min-width:0;}
+.dc-ref{font-size:10px;font-weight:700;color:var(--mid);text-transform:uppercase;letter-spacing:.4px;}
+.dc-name{font-size:13px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.dc-meta{font-size:11px;color:var(--muted);margin-top:2px;}
+.change-chip{font-size:9px;font-weight:800;padding:2px 6px;border-radius:6px;white-space:nowrap;}
+.change-chip.improved{background:#d6f0e2;color:var(--green);}.change-chip.worsened{background:#fde0de;color:var(--red);}.change-chip.same{background:var(--strip);color:var(--muted);}.change-chip.new{background:#e0ecff;color:var(--mid);}
+
+/* ── GOING LIVE ── */
+.going-live-panel{background:var(--card);border-radius:12px;overflow:hidden;box-shadow:0 1px 6px rgba(0,48,135,.07);}
+.glp-head{background:#FFF8E7;padding:10px 14px;display:flex;align-items:center;gap:8px;border-bottom:1px solid #FFE08A;}
+.glp-title{font-size:12px;font-weight:800;color:#9a5800;}
+.glp-body{padding:8px 10px;display:flex;flex-direction:column;gap:4px;}
+.glp-row{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:8px;cursor:pointer;}
+.glp-row:active{background:var(--strip);}
+.glp-ref{font-size:10px;font-weight:700;color:var(--mid);width:58px;flex-shrink:0;}
+.glp-name{flex:1;font-size:12px;font-weight:600;color:var(--ink);}
+.glp-date{font-size:11px;color:var(--amber);font-weight:700;white-space:nowrap;}
+.glp-days{font-size:10px;color:var(--muted);white-space:nowrap;}
+
+/* ── PROGRAMMES ── */
+.prog-header{background:var(--blue);padding:14px 16px;}
+.prog-header h1{font-family:'Playfair Display',serif;font-size:18px;color:white;}
+.prog-body{padding:10px 12px;display:flex;flex-direction:column;gap:10px;}
+.prog-card{background:var(--card);border-radius:12px;overflow:hidden;box-shadow:0 1px 6px rgba(0,48,135,.07);}
+.prog-card-head{padding:12px 14px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border);}
+.prog-card-name{flex:1;font-size:14px;font-weight:700;color:var(--ink);}
+.prog-rag-row{display:flex;gap:5px;}
+.prog-pill{padding:2px 8px;border-radius:10px;font-size:10px;font-weight:800;}
+.prog-pill.green{background:#d6f0e2;color:var(--green);}.prog-pill.amber{background:#fdeece;color:#9a5800;}.prog-pill.red{background:#fde0de;color:var(--red);}.prog-pill.none{background:var(--strip);color:var(--muted);}
+.prog-proj-list{padding:8px 10px;display:flex;flex-direction:column;gap:6px;}
+.prog-proj-row{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:8px;background:var(--strip);cursor:pointer;}
+.prog-proj-row:active{background:#e0ecff;}
+.prog-proj-ref{font-size:10px;font-weight:700;color:var(--mid);width:58px;flex-shrink:0;}
+.prog-proj-name{flex:1;font-size:13px;color:var(--ink);font-weight:500;}
+.unassigned-lbl{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);padding:6px 2px;}
+
+/* ── PROJECTS LIST ── */
+.list-header{background:var(--blue);padding:14px 16px;}
+.list-header h1{font-family:'Playfair Display',serif;font-size:18px;color:white;margin-bottom:10px;}
+.search-box{width:100%;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:9px 14px;color:white;font-family:inherit;font-size:14px;outline:none;margin-bottom:8px;}
+.search-box::placeholder{color:rgba(255,255,255,.45);}
+.list-btn-row{display:flex;gap:8px;}
+.new-proj-btn{flex:1;background:var(--light);color:var(--blue);border:none;border-radius:10px;padding:10px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;}
+.present-btn{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);color:white;border-radius:10px;padding:10px 13px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;}
+.ss-mode-bar{display:none;background:var(--green);color:white;padding:10px 16px;align-items:center;gap:10px;}
+.ss-mode-bar.active{display:flex;}
+.sm-text{flex:1;font-size:13px;font-weight:600;}
+.sm-cancel{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.3);color:white;border-radius:8px;padding:5px 10px;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;}
+.sm-go{background:white;color:var(--green);border:none;border-radius:8px;padding:5px 13px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;}
+.sm-go:disabled{opacity:.5;cursor:default;}
+.rag-filter-row{display:flex;gap:6px;padding:8px 12px 4px;overflow-x:auto;background:var(--strip);border-bottom:1px solid var(--border);}
+.rag-filter-row::-webkit-scrollbar{display:none;}
+.rf-btn{padding:4px 11px;border-radius:20px;font-family:inherit;font-size:11px;font-weight:700;cursor:pointer;border:1.5px solid var(--border);background:white;color:var(--muted);white-space:nowrap;}
+.rf-btn.active{border-color:var(--mid);background:var(--mid);color:white;}
+.rf-btn.g.active{border-color:var(--green);background:var(--green);}
+.rf-btn.a.active{border-color:var(--amber);background:var(--amber);}
+.rf-btn.r.active{border-color:var(--red);background:var(--red);}
+.proj-list{padding:10px 12px;display:flex;flex-direction:column;gap:8px;}
+.proj-card{background:var(--card);border-radius:12px;padding:13px 14px;display:flex;align-items:center;gap:12px;box-shadow:0 1px 6px rgba(0,48,135,.07);cursor:pointer;border:2px solid transparent;transition:border-color .15s;}
+.proj-card:active{border-color:var(--mid);}
+.proj-card.sel{border-color:var(--green);background:#f0faf5;}
+.rag-circle{width:42px;height:42px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;}
+.rag-circle.green{background:#d6f0e2;color:var(--green);}.rag-circle.amber{background:#fdeece;color:#9a5800;}.rag-circle.red{background:#fde0de;color:var(--red);}.rag-circle.none{background:var(--strip);color:var(--muted);}
+.proj-card-body{flex:1;min-width:0;}
+.proj-card-ref{font-size:10px;font-weight:700;color:var(--mid);letter-spacing:.4px;text-transform:uppercase;}
+.proj-card-name{font-size:14px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.proj-card-meta{font-size:11px;color:var(--muted);margin-top:2px;}
+.proj-card-arrow{color:var(--muted);font-size:18px;flex-shrink:0;}
+.check-mark{width:24px;height:24px;border-radius:50%;background:var(--green);color:white;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;}
+.empty-list{text-align:center;padding:40px 20px;color:var(--muted);}
+.empty-list-icon{font-size:40px;opacity:.3;margin-bottom:10px;}
+.empty-list h2{font-size:17px;color:var(--slate);margin-bottom:6px;}
+.empty-list p{font-size:13px;line-height:1.6;}
+
+/* ── SETTINGS ── */
+.settings-header{background:var(--blue);padding:14px 16px;}
+.settings-header h1{font-family:'Playfair Display',serif;font-size:18px;color:white;}
+.settings-body{padding:12px 14px;display:flex;flex-direction:column;gap:14px;max-width:560px;margin:0 auto;}
+.settings-section{background:var(--card);border-radius:12px;overflow:hidden;box-shadow:0 1px 6px rgba(0,48,135,.07);}
+.settings-section-head{background:var(--strip);padding:10px 14px;font-size:12px;font-weight:800;color:var(--slate);border-bottom:1px solid var(--border);}
+.settings-section-body{padding:12px 14px;display:flex;flex-direction:column;gap:10px;}
+.settings-label{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;}
+.tag-list{display:flex;flex-wrap:wrap;gap:6px;min-height:24px;}
+.prog-tag{display:flex;align-items:center;gap:5px;background:#e0ecff;color:var(--mid);border-radius:20px;padding:4px 10px;font-size:12px;font-weight:600;}
+.prog-tag-del{background:none;border:none;color:var(--mid);cursor:pointer;font-size:14px;line-height:1;padding:0;}
+.board-tag{display:flex;align-items:center;gap:5px;background:#e8f5ee;color:var(--green);border-radius:20px;padding:4px 10px;font-size:12px;font-weight:600;}
+.board-tag-del{background:none;border:none;color:var(--green);cursor:pointer;font-size:14px;line-height:1;padding:0;}
+.add-row{display:flex;gap:8px;margin-top:6px;}
+.add-input{flex:1;padding:9px 11px;border:1.5px solid var(--border);border-radius:9px;font-family:inherit;font-size:14px;color:var(--ink);outline:none;}
+.add-input:focus{border-color:var(--mid);}
+.add-btn{background:var(--blue);color:white;border:none;border-radius:9px;padding:9px 14px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;}
+.save-settings-btn{background:var(--blue);color:white;border:none;border-radius:10px;padding:12px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;width:100%;}
+
+/* ── PROJECT DETAIL ── */
+.detail-topbar{background:var(--blue);display:flex;align-items:center;padding:0 16px;height:50px;gap:12px;}
+.back-btn{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);color:white;border-radius:8px;padding:6px 11px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;flex-shrink:0;}
+.dt-title{flex:1;min-width:0;}
+.dt-ref{font-size:10px;font-weight:700;color:var(--light);text-transform:uppercase;letter-spacing:.5px;}
+.dt-name{font-size:13px;font-weight:600;color:white;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.detail-body{padding:12px 14px;display:flex;flex-direction:column;gap:8px;max-width:560px;margin:0 auto;}
+.detail-section-title{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);padding:4px 0 2px;}
+.new-report-btn{background:var(--blue);color:white;border:none;border-radius:12px;padding:13px 16px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:8px;width:100%;justify-content:center;}
+.rhc{background:var(--card);border-radius:12px;padding:12px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 1px 6px rgba(0,48,135,.07);cursor:pointer;border:2px solid transparent;transition:border-color .15s;}
+.rhc:active{border-color:var(--mid);}
+.rhc-body{flex:1;}
+.rhc-month{font-size:13px;font-weight:700;color:var(--ink);}
+.rhc-sub{font-size:11px;color:var(--muted);margin-top:2px;}
+.rhc-right{display:flex;flex-direction:column;align-items:flex-end;gap:4px;}
+.rag-badge{padding:3px 9px;border-radius:12px;font-size:10px;font-weight:800;}
+.rag-badge.green{background:#d6f0e2;color:var(--green);}.rag-badge.amber{background:#fdeece;color:#9a5800;}.rag-badge.red{background:#fde0de;color:var(--red);}.rag-badge.none{background:var(--strip);color:var(--muted);}
+
+/* ── EDITOR ── */
+.report-topbar{background:var(--blue);display:flex;align-items:center;padding:0 14px;height:50px;gap:8px;}
+.rt-title{flex:1;min-width:0;}
+.rt-ref{font-size:10px;font-weight:700;color:var(--light);text-transform:uppercase;letter-spacing:.5px;}
+.rt-name{font-size:12px;font-weight:600;color:white;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.save-btn-top{background:var(--light);color:var(--blue);border:none;border-radius:8px;padding:7px 13px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;flex-shrink:0;}
+.quick-mode-bar{display:flex;align-items:center;gap:10px;padding:8px 14px;background:#FFF8E7;border-bottom:2px solid var(--amber);}
+.qm-text{flex:1;font-size:12px;font-weight:700;color:#9a5800;}
+.qm-exit{background:none;border:1px solid var(--amber);color:#9a5800;border-radius:7px;padding:4px 10px;font-family:inherit;font-size:11px;font-weight:700;cursor:pointer;}
+.editor-body{padding:0 0 100px;}
+.slide-hdr{background:var(--blue);padding:16px 14px 18px;position:relative;}
+.slide-hdr::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--light),var(--aqua),var(--light));}
+.sh-org{font-size:9px;font-weight:700;color:var(--light);text-transform:uppercase;letter-spacing:1px;margin-bottom:5px;}
+.sh-ref-in{background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.7);font-family:inherit;font-size:11px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;outline:none;width:110px;padding:2px 0;}
+.sh-ref-in::placeholder{color:rgba(255,255,255,.28);}
+.sh-name-in{background:transparent;border:none;color:white;font-family:'Playfair Display',serif;font-size:19px;font-weight:600;outline:none;width:100%;padding:0;line-height:1.3;margin-top:3px;}
+.sh-name-in::placeholder{color:rgba(255,255,255,.28);}
+.rag-row{display:flex;align-items:center;gap:8px;margin-top:12px;}
+.rag-lbl{font-size:9px;font-weight:700;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:.5px;}
+.rag-chips{display:flex;gap:5px;}
+.rag-chip{padding:5px 11px;border-radius:20px;font-size:10px;font-weight:700;cursor:pointer;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.10);color:rgba(255,255,255,.5);letter-spacing:.4px;transition:all .15s;}
+.rag-chip.sel-green{background:var(--green);color:white;border-color:var(--green);}
+.rag-chip.sel-amber{background:var(--amber);color:white;border-color:var(--amber);}
+.rag-chip.sel-red{background:var(--red);color:white;border-color:var(--red);}
+.period-row{display:flex;align-items:center;gap:8px;margin-top:8px;}
+.period-lbl{font-size:9px;font-weight:700;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:.5px;white-space:nowrap;}
+.period-sel{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.20);border-radius:7px;color:white;font-family:inherit;font-size:12px;font-weight:600;padding:4px 8px;outline:none;-webkit-appearance:none;appearance:none;}
+.period-sel option{color:var(--ink);background:white;}
+.change-banner{margin:10px 12px 0;border-radius:10px;overflow:hidden;border:1.5px solid var(--border);}
+.change-banner-head{background:var(--strip);padding:8px 12px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--border);cursor:pointer;}
+.cb-title{font-size:12px;font-weight:700;color:var(--slate);flex:1;}
+.cb-toggle{font-size:11px;color:var(--muted);}
+.change-row{display:flex;align-items:flex-start;gap:10px;padding:7px 12px;border-bottom:1px solid var(--border);}
+.change-row:last-child{border-bottom:none;}
+.cr-field{font-size:11px;font-weight:700;color:var(--muted);width:90px;flex-shrink:0;padding-top:1px;}
+.cr-vals{flex:1;display:flex;flex-direction:column;gap:3px;}
+.cr-old{font-size:11px;color:var(--red);text-decoration:line-through;opacity:.7;}
+.cr-new{font-size:11px;color:var(--green);font-weight:600;}
+.save-status{display:flex;align-items:center;gap:6px;padding:7px 14px;font-size:11px;color:var(--muted);background:var(--strip);}
+.save-dot{width:7px;height:7px;border-radius:50%;background:#c0cedd;flex-shrink:0;transition:background .4s;}
+.save-dot.saved{background:var(--green);}
+.section{background:var(--card);margin:10px 12px 0;border-radius:12px;overflow:hidden;box-shadow:0 1px 6px rgba(0,48,135,.07);}
+.section.collapsed .section-body{display:none;}
+.section.collapsed .section-head{opacity:.55;}
+.section-head{background:var(--strip);padding:9px 13px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--border);}
+.sec-num{width:20px;height:20px;background:var(--blue);color:white;border-radius:50%;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.sec-title{font-size:12px;font-weight:700;color:var(--slate);}
+.section-toggle{margin-left:auto;background:none;border:none;color:var(--muted);font-size:13px;cursor:pointer;padding:0 4px;}
+.changed-badge{background:#fdeece;color:#9a5800;font-size:9px;font-weight:800;padding:2px 6px;border-radius:8px;margin-left:6px;letter-spacing:.3px;}
+.section-body{padding:12px 13px;}
+.field{display:flex;flex-direction:column;gap:4px;margin-bottom:10px;}
+.field:last-child{margin-bottom:0;}
+.field-2{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.fl{font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;}
+.fi{padding:9px 11px;border:1.5px solid var(--border);border-radius:9px;font-family:inherit;font-size:14px;color:var(--ink);background:var(--card);outline:none;width:100%;-webkit-appearance:none;}
+.fi:focus{border-color:var(--mid);box-shadow:0 0 0 3px rgba(0,94,184,.08);}
+.fi::placeholder{color:#b8cad8;}
+.fta{padding:9px 11px;border:1.5px solid var(--border);border-radius:9px;font-family:inherit;font-size:14px;color:var(--ink);background:var(--card);outline:none;width:100%;resize:vertical;min-height:88px;line-height:1.55;}
+.fta:focus{border-color:var(--mid);}
+.fta::placeholder{color:#b8cad8;}
+.fsel{padding:9px 11px;border:1.5px solid var(--border);border-radius:9px;font-family:inherit;font-size:14px;color:var(--ink);background:var(--card);outline:none;width:100%;-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236B849A' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;padding-right:30px;}
+.fsel:focus{border-color:var(--mid);}
+.rc-btn{padding:9px 11px;border:2px solid var(--border);border-radius:9px;background:var(--strip);font-family:inherit;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;text-align:center;width:100%;transition:all .15s;}
+.rc-btn.green{border-color:var(--green);background:#d6f0e2;color:var(--green);}
+.rc-btn.amber{border-color:var(--amber);background:#fdeece;color:#9a5800;}
+.rc-btn.red{border-color:var(--red);background:#fde0de;color:var(--red);}
+.ms-card{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:8px;}
+.ms-card:last-child{margin-bottom:0;}
+.ms-card-head{background:var(--strip);padding:7px 11px;font-size:10px;font-weight:800;color:var(--slate);text-transform:uppercase;letter-spacing:.5px;border-bottom:1px solid var(--border);}
+.ms-card-body{padding:10px;display:flex;flex-direction:column;gap:8px;}
+.risk-card{border:1.5px solid var(--border);border-radius:10px;padding:11px;margin-bottom:8px;background:var(--strip);}
+.risk-card:last-child{margin-bottom:0;}
+.risk-card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}
+.risk-num-lbl{font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;}
+.risk-del{background:none;border:none;color:#c0d0de;font-size:17px;cursor:pointer;padding:0 3px;line-height:1;}
+.risk-del:active{color:var(--red);}
+.add-risk-btn{width:100%;background:white;border:2px dashed var(--border);color:var(--mid);border-radius:10px;padding:11px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;margin-top:8px;}
+.report-footer{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--border);padding:10px 14px;display:flex;gap:8px;z-index:90;box-shadow:0 -4px 16px rgba(0,48,135,.08);}
+.foot-btn{padding:12px;border-radius:10px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;border:none;display:flex;align-items:center;justify-content:center;gap:5px;}
+.foot-save{flex:1;background:var(--blue);color:white;}
+.foot-print{background:var(--strip);color:var(--slate);border:1.5px solid var(--border);flex:0 0 auto;padding:12px 14px;}
+.foot-delete{background:#fde8e7;color:var(--red);border:1.5px solid #fbd5d3;flex:0 0 auto;padding:12px 14px;}
+
+/* ── SLIDESHOW ── */
+.ss-overlay{display:none;position:fixed;inset:0;background:#000;z-index:1000;flex-direction:column;}
+.ss-overlay.active{display:flex;}
+.ss-topbar{background:rgba(0,0,0,.75);display:flex;align-items:center;padding:10px 18px;gap:12px;position:absolute;top:0;left:0;right:0;z-index:10;transition:opacity .3s;}
+.ss-topbar.hidden{opacity:0;pointer-events:none;}
+.ss-nhs{background:white;color:var(--blue);font-weight:800;font-size:12px;padding:2px 6px;border-radius:3px;}
+.ss-title{color:white;font-size:12px;font-weight:600;flex:1;opacity:.8;}
+.ss-counter{color:rgba(255,255,255,.6);font-size:12px;font-weight:600;white-space:nowrap;}
+.ss-close{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);color:white;border-radius:8px;padding:5px 12px;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;}
+.ss-canvas{flex:1;display:flex;align-items:center;justify-content:center;padding:56px 16px 76px;overflow:hidden;}
+.ss-slide{background:white;border-radius:10px;width:100%;max-width:860px;max-height:100%;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.5);}
+.ss-slide::-webkit-scrollbar{width:4px;}
+.ss-slide::-webkit-scrollbar-thumb{background:rgba(0,0,0,.2);border-radius:2px;}
+.ssh{background:var(--blue);padding:14px 18px 12px;position:relative;}
+.ssh::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--light),var(--aqua),var(--light));}
+.ssh-org{font-size:8px;font-weight:700;color:var(--light);text-transform:uppercase;letter-spacing:1px;margin-bottom:3px;}
+.ssh-ref{font-size:10px;font-weight:700;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px;}
+.ssh-name{font-family:'Playfair Display',serif;font-size:18px;color:white;line-height:1.2;}
+.ssh-meta{display:flex;align-items:center;gap:8px;margin-top:8px;}
+.ss-rag-pill{padding:3px 10px;border-radius:20px;font-size:10px;font-weight:800;}
+.ss-rag-pill.green{background:var(--green);color:white;}.ss-rag-pill.amber{background:var(--amber);color:white;}.ss-rag-pill.red{background:var(--red);color:white;}.ss-rag-pill.none{background:rgba(255,255,255,.15);color:rgba(255,255,255,.6);}
+.ss-period{font-size:10px;color:rgba(255,255,255,.5);}
+.ss-prev-rag{font-size:9px;color:rgba(255,255,255,.4);}
+.ss-people{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid var(--border);}
+.ss-person{padding:6px 11px;border-right:1px solid var(--border);}
+.ss-person:last-child{border-right:none;}
+.ss-plbl{font-size:7px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:1px;}
+.ss-pval{font-size:11px;color:var(--ink);font-weight:500;}
+.ss-dates{display:grid;grid-template-columns:repeat(4,1fr);background:var(--strip);border-top:1px solid var(--border);}
+.ss-date{padding:5px 9px;border-right:1px solid var(--border);text-align:center;}
+.ss-date:last-child{border-right:none;}
+.ss-dlbl{font-size:7px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin-bottom:1px;}
+.ss-dval{font-size:10px;color:var(--blue);font-weight:700;}
+.ss-grid{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--border);}
+.ss-cell{padding:10px 12px;border-right:1px solid var(--border);border-bottom:1px solid var(--border);}
+.ss-cell:nth-child(2n){border-right:none;}
+.ss-cell.full{grid-column:1/-1;border-right:none;}
+.ss-clbl{font-size:7px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:var(--mid);margin-bottom:4px;display:flex;align-items:center;gap:4px;}
+.ss-ln{width:13px;height:13px;background:var(--blue);color:white;border-radius:50%;font-size:7px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.ss-ctext{font-size:11px;color:var(--ink);line-height:1.5;white-space:pre-wrap;}
+.ss-ctext.mt{color:var(--muted);font-style:italic;}
+.ss-ms-table,.ss-risk-table{width:100%;border-collapse:collapse;font-size:10px;}
+.ss-ms-table th,.ss-risk-table th{padding:3px 6px;background:var(--strip);font-size:7px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);border-bottom:1px solid var(--border);text-align:left;}
+.ss-ms-table td,.ss-risk-table td{padding:4px 6px;border-bottom:1px solid var(--border);vertical-align:top;}
+.ss-ms-table tr:last-child td,.ss-risk-table tr:last-child td{border-bottom:none;}
+.ms-rag{padding:1px 5px;border-radius:6px;font-size:8px;font-weight:800;}
+.ms-rag.green{background:#d6f0e2;color:var(--green);}.ms-rag.amber{background:#fdeece;color:#9a5800;}.ms-rag.red{background:#fde0de;color:var(--red);}.ms-rag.none{background:var(--strip);color:var(--muted);}
+.ss-foot{background:var(--strip);padding:6px 12px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);}
+.ss-foot-l{font-size:9px;color:var(--muted);}
+.ss-foot-r{font-size:9px;font-weight:700;color:var(--blue);}
+.ss-nav{position:absolute;bottom:0;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:14px;padding:14px;background:rgba(0,0,0,.6);}
+.ss-nav-btn{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);color:white;border-radius:10px;padding:9px 22px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;}
+.ss-nav-btn:disabled{opacity:.3;cursor:default;}
+.ss-dots{display:flex;gap:5px;align-items:center;}
+.ss-dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.3);transition:background .2s;}
+.ss-dot.active{background:white;}
+
+/* ── BOARD PICKER ── */
+.board-picker{display:flex;flex-direction:column;gap:6px;}
+.board-opt{display:flex;align-items:center;gap:10px;padding:9px 12px;border:1.5px solid var(--border);border-radius:10px;cursor:pointer;transition:border-color .15s;}
+.board-opt.selected{border-color:var(--mid);background:#eef5ff;}
+.board-opt input[type=radio]{width:17px;height:17px;accent-color:var(--mid);flex-shrink:0;}
+.board-opt-lbl{font-size:14px;font-weight:600;color:var(--ink);}
+
+/* ── MODALS ── */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,20,50,.55);z-index:500;align-items:flex-end;justify-content:center;backdrop-filter:blur(3px);}
+.overlay.open{display:flex;}
+.sheet{background:white;border-radius:20px 20px 0 0;padding:18px 18px 30px;width:100%;max-width:520px;box-shadow:0 -8px 40px rgba(0,0,0,.2);animation:sheetUp .24s ease;}
+@keyframes sheetUp{from{transform:translateY(100%);}to{transform:translateY(0);}}
+.sheet-handle{width:38px;height:4px;background:var(--border);border-radius:2px;margin:0 auto 16px;}
+.sheet h2{font-family:'Playfair Display',serif;font-size:19px;color:var(--blue);margin-bottom:16px;}
+.sheet-fields{display:flex;flex-direction:column;gap:12px;}
+.sheet-field{display:flex;flex-direction:column;gap:4px;}
+.sheet-label{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;}
+.sheet-input{padding:11px 13px;border:1.5px solid var(--border);border-radius:10px;font-family:inherit;font-size:15px;color:var(--ink);outline:none;width:100%;}
+.sheet-input:focus{border-color:var(--mid);}
+.sheet-actions{display:flex;gap:8px;margin-top:18px;}
+.s-btn{flex:1;padding:12px;border-radius:10px;border:none;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;}
+.s-btn-p{background:var(--blue);color:white;}
+.s-btn-g{background:var(--strip);color:var(--slate);border:1.5px solid var(--border);}
+.s-btn-d{background:#fde8e7;color:var(--red);}
+.s-btn-pptx{background:#C7431B;color:white;}
+.ss-filter-opt{display:flex;align-items:center;gap:10px;padding:9px 12px;border:1.5px solid var(--border);border-radius:10px;cursor:pointer;transition:all .15s;}
+.ss-filter-opt.selected{border-color:var(--mid);background:#eef5ff;}
+.ss-filter-opt input[type=checkbox]{width:17px;height:17px;accent-color:var(--mid);flex-shrink:0;}
+.ss-filter-opt-lbl{font-size:14px;font-weight:600;color:var(--ink);}
+.toast{position:fixed;bottom:88px;left:50%;transform:translateX(-50%);background:var(--blue);color:white;padding:9px 18px;border-radius:20px;font-size:13px;font-weight:600;box-shadow:0 4px 20px rgba(0,0,0,.2);z-index:900;display:none;white-space:nowrap;}
+
+@media(min-width:600px){
+  .proj-list,.detail-body,.editor-body,.dash-grid,.dash-stats,.prog-body{max-width:600px;margin-left:auto;margin-right:auto;}
+  .dash-stats{padding-left:0;padding-right:0;}
+  .report-footer{max-width:600px;left:50%;transform:translateX(-50%);border-left:1px solid var(--border);border-right:1px solid var(--border);}
+  .overlay{align-items:center;}.sheet{border-radius:16px;margin:0;}
+}
+@media(min-width:860px){
+  .ss-grid{grid-template-columns:1fr 1fr 1fr;}
+  .ss-cell:nth-child(2n){border-right:1px solid var(--border);}
+  .ss-cell:nth-child(3n){border-right:none;}
+}
+@media print{
+  .topbar,.tab-nav,.report-topbar,.report-footer,.toast,.overlay,.ss-overlay,.change-banner,.quick-mode-bar{display:none!important;}
+  body{background:white;}
+  .section{box-shadow:none;margin:6px 0;border:1px solid #ddd;border-radius:4px;}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="nhs">NHS</div>
+    <div class="topbar-title">Hampshire Hospitals FT · Digital PMO</div>
+    <div class="topbar-actions">
+      <button class="t-btn t-btn-green" id="topPresentBtn" onclick="startSlideshow()" style="display:none;">▶ Present</button>
+      <button class="t-btn" onclick="exportJSON()">⬇</button>
+      <button class="t-btn" onclick="document.getElementById('importFile').click()">⬆</button>
+      <input type="file" id="importFile" accept=".json" style="display:none" onchange="importJSON(event)">
+    </div>
+  </div>
+</div>
+
+<div class="tab-nav" id="mainTabNav">
+  <button class="tab-btn active" onclick="switchTab('dashboard')" id="tab-dashboard">📊 Dashboard</button>
+  <button class="tab-btn" onclick="switchTab('programmes')" id="tab-programmes">🗂 Programmes</button>
+  <button class="tab-btn" onclick="switchTab('projects')" id="tab-projects">📁 Projects</button>
+  <button class="tab-btn" onclick="switchTab('settings')" id="tab-settings">⚙️ Settings</button>
+</div>
+
+<!-- DASHBOARD -->
+<div class="view active" id="viewDashboard">
+  <div class="dash-header">
+    <h1>PMO Dashboard</h1>
+    <select class="dash-period-sel" id="dashPeriodSel" onchange="renderDashboard()">
+      <option value="">All periods (latest per project)</option>
+    </select>
+  </div>
+  <div class="dash-stats" id="dashStats"></div>
+  <div id="dashGoingLive" style="padding:0 12px;margin-top:8px;"></div>
+  <div class="dash-filter-row">
+    <button class="df-btn active" onclick="setDashFilter('all',this)">All</button>
+    <button class="df-btn g" onclick="setDashFilter('green',this)">🟢 Green</button>
+    <button class="df-btn a" onclick="setDashFilter('amber',this)">🟡 Amber</button>
+    <button class="df-btn r" onclick="setDashFilter('red',this)">🔴 Red</button>
+    <button class="df-btn" onclick="setDashFilter('none',this)">⚪ No Status</button>
+  </div>
+  <div class="dash-grid" id="dashGrid"></div>
+</div>
+
+<!-- PROGRAMMES -->
+<div class="view" id="viewProgrammes">
+  <div class="prog-header"><h1>🗂 Programmes</h1></div>
+  <div class="prog-body" id="progBody"></div>
+</div>
+
+<!-- PROJECTS -->
+<div class="view" id="viewProjects">
+  <div class="list-header">
+    <h1>All Projects</h1>
+    <input class="search-box" id="searchBox" placeholder="🔍  Search…" oninput="renderProjectList()">
+    <div class="list-btn-row">
+      <button class="new-proj-btn" onclick="openNewModal()">＋ New Project</button>
+      <button class="present-btn" id="presentModeBtn" onclick="toggleSSMode()">📊 Present Board</button>
+    </div>
+  </div>
+  <div class="ss-mode-bar" id="ssModeBar">
+    <div class="sm-text" id="smText">Tap projects to select</div>
+    <button class="sm-cancel" onclick="cancelSSMode()">Cancel</button>
+    <button class="sm-go" id="smGo" onclick="openSSFilterSheet()" disabled>Present (0)</button>
+  </div>
+  <div class="rag-filter-row">
+    <button class="rf-btn active" onclick="setListFilter('all',this)">All</button>
+    <button class="rf-btn g" onclick="setListFilter('green',this)">🟢 Green</button>
+    <button class="rf-btn a" onclick="setListFilter('amber',this)">🟡 Amber</button>
+    <button class="rf-btn r" onclick="setListFilter('red',this)">🔴 Red</button>
+    <button class="rf-btn" onclick="setListFilter('none',this)">⚪ None</button>
+  </div>
+  <div class="proj-list" id="projList"></div>
+</div>
+
+<!-- SETTINGS -->
+<div class="view" id="viewSettings">
+  <div class="settings-header"><h1>⚙️ Settings</h1></div>
+  <div class="settings-body" id="settingsBody"></div>
+</div>
+
+<!-- PROJECT DETAIL -->
+<div class="view" id="viewDetail">
+  <div class="detail-topbar">
+    <button class="back-btn" onclick="goToProjects()">‹ Back</button>
+    <div class="dt-title">
+      <div class="dt-ref" id="dTopRef"></div>
+      <div class="dt-name" id="dTopName"></div>
+    </div>
+  </div>
+  <div class="detail-body" id="detailBody"></div>
+</div>
+
+<!-- REPORT EDITOR -->
+<div class="view" id="viewEditor">
+  <div class="report-topbar">
+    <button class="back-btn" onclick="goToDetail()">‹ Back</button>
+    <div class="rt-title">
+      <div class="rt-ref" id="eTopRef"></div>
+      <div class="rt-name" id="eTopName"></div>
+    </div>
+    <button class="t-btn" onclick="toggleQuickMode()" style="font-size:11px;padding:5px 9px;" title="Quick Update — highlight changed sections">⚡ Quick</button>
+    <button class="save-btn-top" onclick="saveReport()">💾 Save</button>
+  </div>
+  <div class="editor-body" id="editorBody"></div>
+  <div class="report-footer">
+    <button class="foot-btn foot-print" onclick="window.print()">🖨</button>
+    <button class="foot-btn foot-save" onclick="saveReport()">💾 Save Report</button>
+    <button class="foot-btn foot-delete" onclick="promptDeleteReport()">🗑</button>
+  </div>
+</div>
+
+<!-- SLIDESHOW -->
+<div class="ss-overlay" id="ssOverlay">
+  <div class="ss-topbar" id="ssTopbar">
+    <div class="ss-nhs">NHS</div>
+    <div class="ss-title">Hampshire Hospitals NHS FT — Digital PMO</div>
+    <div class="ss-counter" id="ssCtr"></div>
+    <button class="ss-close" onclick="closeSlideshow()">✕ Exit</button>
+  </div>
+  <div class="ss-canvas" id="ssCanvas" onclick="ssCanvasClick(event)"></div>
+  <div class="ss-nav">
+    <button class="ss-nav-btn" id="ssPrev" onclick="ssNav(-1)">‹ Prev</button>
+    <div class="ss-dots" id="ssDots"></div>
+    <button class="ss-nav-btn" id="ssNext" onclick="ssNav(1)">Next ›</button>
+  </div>
+</div>
+
+<!-- NEW PROJECT -->
+<div class="overlay" id="newModal" onclick="closeBg(event,'newModal')">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <h2>New Project</h2>
+    <div class="sheet-fields">
+      <div class="sheet-field"><label class="sheet-label">Project Reference *</label><input class="sheet-input" id="np_ref" placeholder="e.g. PJ0042" maxlength="20" autocapitalize="characters"></div>
+      <div class="sheet-field"><label class="sheet-label">Project Name *</label><input class="sheet-input" id="np_name" placeholder="e.g. Electronic Patient Records Phase 2"></div>
+      <div class="sheet-field"><label class="sheet-label">Project Manager</label><input class="sheet-input" id="np_pm" placeholder="Full name"></div>
+    </div>
+    <div class="sheet-actions">
+      <button class="s-btn s-btn-g" onclick="closeModal('newModal')">Cancel</button>
+      <button class="s-btn s-btn-p" onclick="createProject()">Create</button>
+    </div>
+  </div>
+</div>
+
+<!-- BOARD PACK OPTIONS -->
+<div class="overlay" id="ssFilterModal" onclick="closeBg(event,'ssFilterModal')">
+  <div class="sheet" style="max-height:90vh;overflow-y:auto;">
+    <div class="sheet-handle"></div>
+    <h2>Board Pack Options</h2>
+    <div style="margin-bottom:14px;">
+      <div class="settings-label" style="margin-bottom:6px;">Board Name (appears on cover slide)</div>
+      <div class="board-picker" id="boardPicker"></div>
+    </div>
+    <div style="margin-bottom:14px;">
+      <div class="settings-label" style="margin-bottom:6px;">Include RAG Statuses</div>
+      <div style="display:flex;flex-direction:column;gap:6px;" id="ssFilterOptions">
+        <label class="ss-filter-opt selected"><input type="checkbox" value="green" checked onchange="updateSSFilter(this)"><span class="ss-filter-opt-lbl">🟢 Green</span></label>
+        <label class="ss-filter-opt selected"><input type="checkbox" value="amber" checked onchange="updateSSFilter(this)"><span class="ss-filter-opt-lbl">🟡 Amber</span></label>
+        <label class="ss-filter-opt selected"><input type="checkbox" value="red" checked onchange="updateSSFilter(this)"><span class="ss-filter-opt-lbl">🔴 Red</span></label>
+        <label class="ss-filter-opt selected"><input type="checkbox" value="none" checked onchange="updateSSFilter(this)"><span class="ss-filter-opt-lbl">⚪ No Status</span></label>
+      </div>
+    </div>
+    <div style="margin-bottom:4px;">
+      <div class="settings-label" style="margin-bottom:6px;">Extra Slides in Pack</div>
+      <div style="display:flex;flex-direction:column;gap:6px;">
+        <label class="ss-filter-opt selected" id="opt-exec"><input type="checkbox" id="chk-exec" checked><span class="ss-filter-opt-lbl">📋 Executive Summary (RAG grid)</span></label>
+        <label class="ss-filter-opt selected" id="opt-esc"><input type="checkbox" id="chk-esc" checked><span class="ss-filter-opt-lbl">🚨 Escalations Summary</span></label>
+        <label class="ss-filter-opt selected" id="opt-gl"><input type="checkbox" id="chk-gl" checked><span class="ss-filter-opt-lbl">🚀 Projects Going Live</span></label>
+      </div>
+    </div>
+    <div class="sheet-actions">
+      <button class="s-btn s-btn-g" onclick="closeModal('ssFilterModal')">Cancel</button>
+      <button class="s-btn s-btn-pptx" onclick="exportToPPTX()">⬇ Export PPTX</button>
+      <button class="s-btn s-btn-p" onclick="launchSlideshow()">▶ Present</button>
+    </div>
+  </div>
+</div>
+
+<!-- DELETE REPORT -->
+<div class="overlay" id="delReportModal" onclick="closeBg(event,'delReportModal')">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <h2>Delete Report?</h2>
+    <p style="color:var(--muted);font-size:14px;line-height:1.6;">Delete <strong id="delReportName"></strong>? Cannot be undone.</p>
+    <div class="sheet-actions">
+      <button class="s-btn s-btn-g" onclick="closeModal('delReportModal')">Cancel</button>
+      <button class="s-btn s-btn-d" onclick="confirmDeleteReport()">Delete Report</button>
+    </div>
+  </div>
+</div>
+
+<!-- DELETE PROJECT -->
+<div class="overlay" id="delProjModal" onclick="closeBg(event,'delProjModal')">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <h2>Delete Project?</h2>
+    <p style="color:var(--muted);font-size:14px;line-height:1.6;">Delete <strong id="delProjName"></strong> and ALL its reports? Cannot be undone.</p>
+    <div class="sheet-actions">
+      <button class="s-btn s-btn-g" onclick="closeModal('delProjModal')">Cancel</button>
+      <button class="s-btn s-btn-d" onclick="confirmDeleteProject()">Delete Project</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ═══════ STORAGE ═══════
+const KEY='hhft_v5';
+const SKEY='hhft_settings_v1';
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch{return{}}};
+const persist=d=>localStorage.setItem(KEY,JSON.stringify(d));
+const loadS=()=>{try{return JSON.parse(localStorage.getItem(SKEY)||'{}')}catch{return{}}};
+const persistS=s=>localStorage.setItem(SKEY,JSON.stringify(s));
+function getSettings(){const s=loadS();return{programmes:s.programmes||[],boards:s.boards||['Digital Oversight Group','Trust Board','Finance & Performance Committee'],orgName:s.orgName||'Hampshire Hospitals NHS Foundation Trust'};}
+
+// ═══════ STATE ═══════
+let curProjectId=null,curReportId=null,dirty=false,autoTimer=null;
+let ssMode=false,ssSelected=new Set(),ssSlides=[],ssCur=0;
+let dashFilter='all',listFilter='all';
+let delReportTarget=null,delProjTarget=null;
+let changeBannerOpen=true,quickMode=false;
+let selectedBoard='';
+let ssFilterRAGs=new Set(['green','amber','red','none']);
+
+// ═══════ PERIODS ═══════
+function getPeriods(){const p=[];const n=new Date();for(let i=0;i<24;i++){const d=new Date(n.getFullYear(),n.getMonth()-i,1);p.push({val:d.toISOString().slice(0,7),lbl:d.toLocaleDateString('en-GB',{month:'long',year:'numeric'})});}return p;}
+function periodLabel(val){if(!val)return'';try{const d=new Date(val+'-01');return d.toLocaleDateString('en-GB',{month:'long',year:'numeric'});}catch{return val;}}
+function populatePeriodDropdowns(){const p=getPeriods();const o=p.map(x=>`<option value="${x.val}">${x.lbl}</option>`).join('');const el=document.getElementById('dashPeriodSel');if(el)el.innerHTML=`<option value="">All periods (latest per project)</option>`+o;}
+
+// ═══════ UTILS ═══════
+function esc(s){return(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+function closeBg(e,id){if(e.target===e.currentTarget)closeModal(id);}
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';clearTimeout(t._t);t._t=setTimeout(()=>t.style.display='none',2600);}
+function markDirty(){dirty=true;clearTimeout(autoTimer);autoTimer=setTimeout(()=>{if(dirty&&curProjectId&&curReportId)saveCurrentSilent();},3000);}
+function fmt(d){if(!d)return'—';try{return new Date(d).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});}catch{return d;}}
+function sortedReports(p){return Object.values(p.reports||{}).sort((a,b)=>new Date(b.createdAt||0)-new Date(a.createdAt||0));}
+function getLatestReport(p){return sortedReports(p)[0]||null;}
+function getPrevReport(p,rid){const r=sortedReports(p);const i=r.findIndex(x=>x.id===rid);return i>=0&&i<r.length-1?r[i+1]:null;}
+function getReportForPeriod(p,period){if(!period)return getLatestReport(p);return Object.values(p.reports||{}).find(r=>r.period===period)||null;}
+function pStr(r){return r?.period?periodLabel(r.period):(r?.createdAt?new Date(r.createdAt).toLocaleDateString('en-GB',{month:'long',year:'numeric'}):'');}
+function tv(v){return(v||'').toString().trim();}
+
+// ═══════ NAV ═══════
+function showView(id){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const sub=['viewDetail','viewEditor'].includes(id);
+  document.getElementById('mainTabNav').style.display=sub?'none':'';
+  window.scrollTo(0,0);
+}
+function switchTab(tab){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+tab).classList.add('active');
+  if(tab==='dashboard'){renderDashboard();showView('viewDashboard');}
+  else if(tab==='programmes'){renderProgrammes();showView('viewProgrammes');}
+  else if(tab==='settings'){renderSettings();showView('viewSettings');}
+  else{renderProjectList();showView('viewProjects');}
+}
+function goToProjects(){if(dirty)saveCurrentSilent();switchTab('projects');}
+function goToDetail(){if(dirty)saveCurrentSilent();renderDetail(curProjectId);showView('viewDetail');}
+
+// ═══════ GOING LIVE ═══════
+function buildGoingLiveHtml(projects){
+  const now=new Date(),twoM=new Date(now.getFullYear(),now.getMonth()+2,1);
+  const up=[];
+  projects.forEach(p=>{
+    const r=getLatestReport(p);
+    const d=new Date(r?.revisedGoLive||r?.goLive||'');
+    if(!isNaN(d)){const days=Math.round((d-now)/86400000);if(days>=-7&&d<twoM)up.push({p,d,days});}
+  });
+  if(!up.length)return'';
+  up.sort((a,b)=>a.d-b.d);
+  const rows=up.map(({p,d,days})=>{
+    const lbl=days<0?`${Math.abs(days)}d overdue`:days===0?'Today!':days===1?'Tomorrow':`${days}d away`;
+    return`<div class="glp-row" onclick="openProjectDetail('${p.id}')">
+      <div class="glp-ref">${esc(p.ref||'')}</div>
+      <div class="glp-name">${esc(p.name||'')}</div>
+      <div class="glp-date">${d.toLocaleDateString('en-GB',{day:'2-digit',month:'short'})}</div>
+      <div class="glp-days">${lbl}</div>
+    </div>`;
+  }).join('');
+  return`<div class="going-live-panel"><div class="glp-head"><span>🚀</span><div class="glp-title">Going Live — Next 60 Days &nbsp;·&nbsp; ${up.length} project${up.length===1?'':'s'}</div></div><div class="glp-body">${rows}</div></div>`;
+}
+
+// ═══════ DASHBOARD ═══════
+function setDashFilter(f,btn){dashFilter=f;document.querySelectorAll('.df-btn').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');renderDashboard();}
+function renderDashboard(){
+  const data=load();const period=document.getElementById('dashPeriodSel')?.value||'';
+  const projects=Object.values(data);
+  let g=0,a=0,r=0,n=0;
+  projects.forEach(p=>{const rep=getReportForPeriod(p,period);const rag=(rep?.rag||'none').toLowerCase();if(rag==='green')g++;else if(rag==='amber')a++;else if(rag==='red')r++;else n++;});
+  document.getElementById('dashStats').innerHTML=`
+    <div class="stat-card"><div class="stat-num total">${projects.length}</div><div class="stat-lbl">Total</div></div>
+    <div class="stat-card"><div class="stat-num green">${g}</div><div class="stat-lbl">Green</div></div>
+    <div class="stat-card"><div class="stat-num amber">${a}</div><div class="stat-lbl">Amber</div></div>
+    <div class="stat-card"><div class="stat-num red">${r}</div><div class="stat-lbl">Red</div></div>`;
+  const glEl=document.getElementById('dashGoingLive');
+  if(glEl)glEl.innerHTML=buildGoingLiveHtml(projects);
+  let items=projects.map(p=>({p,rep:getReportForPeriod(p,period)}));
+  if(dashFilter!=='all')items=items.filter(({rep})=>(rep?.rag||'none').toLowerCase()===dashFilter);
+  items.sort((x,y)=>{const o={red:0,amber:1,none:2,green:3};return(o[(x.rep?.rag||'none')]||2)-(o[(y.rep?.rag||'none')]||2);});
+  const grid=document.getElementById('dashGrid');
+  if(!items.length){grid.innerHTML=`<div class="dash-empty" style="text-align:center;padding:32px;color:var(--muted);">No projects match this filter.</div>`;return;}
+  grid.innerHTML=items.map(({p,rep})=>{
+    const rag=(rep?.rag||'none').toLowerCase();const ragLabel={green:'GREEN',amber:'AMBER',red:'RED',none:'—'}[rag]||'—';
+    const change=getRagChange(p,rep);const repCount=Object.keys(p.reports||{}).length;
+    const lastEdit=rep?.lastSaved?new Date(rep.lastSaved).toLocaleDateString('en-GB',{day:'2-digit',month:'short'}):null;
+    return`<div class="dash-card ${rag}" onclick="openProjectDetail('${p.id}')">
+      <div class="dc-rag ${rag}">${ragLabel}</div>
+      <div class="dc-body">
+        <div class="dc-ref">${esc(p.ref||'')}</div>
+        <div class="dc-name">${esc(p.name||'Untitled')}</div>
+        <div class="dc-meta">PM: ${esc(p.pm||'—')} · ${repCount} report${repCount===1?'':'s'}${lastEdit?' · '+lastEdit:''}</div>
+      </div>
+      <div><span class="change-chip ${change}">${{improved:'↑ Improved',worsened:'↓ Worsened',same:'→ Same',new:'★ New'}[change]||''}</span></div>
+    </div>`;
+  }).join('');
+}
+function getRagChange(p,currentReport){
+  if(!currentReport)return'new';
+  const all=sortedReports(p);const idx=all.findIndex(r=>r.id===currentReport.id);
+  if(idx<0||idx>=all.length-1)return all.length===1?'new':'same';
+  const prev=all[idx+1];const s={red:0,amber:1,none:2,green:3};
+  const c=(s[currentReport.rag||'none']||0),pv=(s[prev.rag||'none']||0);
+  return c===pv?'same':c>pv?'improved':'worsened';
+}
+
+// ═══════ PROGRAMMES ═══════
+function renderProgrammes(){
+  const data=load();const s=getSettings();const projects=Object.values(data);
+  let html=buildGoingLiveHtml(projects);
+  if(!s.programmes.length){
+    html+=`<div style="text-align:center;padding:32px;color:var(--muted);font-size:14px;background:var(--card);border-radius:12px;margin-top:10px;"><div style="font-size:32px;margin-bottom:10px;">🗂</div><div style="font-weight:700;color:var(--slate);margin-bottom:6px;">No programmes defined</div><div>Go to ⚙️ Settings to add programme groupings.</div></div>`;
+    document.getElementById('progBody').innerHTML=html;return;
+  }
+  s.programmes.forEach(prog=>{
+    const pp=projects.filter(p=>p.programme===prog);if(!pp.length)return;
+    const latest=pp.map(p=>getLatestReport(p));
+    const g=latest.filter(r=>r?.rag==='green').length,a=latest.filter(r=>r?.rag==='amber').length,r=latest.filter(r=>r?.rag==='red').length;
+    html+=`<div class="prog-card">
+      <div class="prog-card-head">
+        <div class="prog-card-name">${esc(prog)}</div>
+        <div style="font-size:11px;color:var(--muted);margin-right:6px;">${pp.length} project${pp.length===1?'':'s'}</div>
+        <div class="prog-rag-row">${g?`<span class="prog-pill green">${g} Green</span>`:''}${a?`<span class="prog-pill amber">${a} Amber</span>`:''}${r?`<span class="prog-pill red">${r} Red</span>`:''}</div>
+      </div>
+      <div class="prog-proj-list">${pp.sort((a,b)=>(a.ref||'').localeCompare(b.ref||'')).map(p=>{const lr=getLatestReport(p);const rag=(lr?.rag||'none').toLowerCase();return`<div class="prog-proj-row" onclick="openProjectDetail('${p.id}')"><div class="prog-proj-ref">${esc(p.ref||'')}</div><div class="prog-proj-name">${esc(p.name||'')}</div><span class="prog-pill ${rag}">${rag==='none'?'—':rag.toUpperCase()}</span></div>`;}).join('')}</div>
+    </div>`;
+  });
+  const unassigned=projects.filter(p=>!p.programme||!s.programmes.includes(p.programme));
+  if(unassigned.length){
+    html+=`<div class="unassigned-lbl">Unassigned (${unassigned.length})</div>`;
+    html+=`<div class="prog-card"><div class="prog-proj-list">${unassigned.sort((a,b)=>(a.ref||'').localeCompare(b.ref||'')).map(p=>{const lr=getLatestReport(p);const rag=(lr?.rag||'none').toLowerCase();return`<div class="prog-proj-row" onclick="openProjectDetail('${p.id}')"><div class="prog-proj-ref">${esc(p.ref||'')}</div><div class="prog-proj-name">${esc(p.name||'')}</div><span class="prog-pill ${rag}">${rag==='none'?'—':rag.toUpperCase()}</span></div>`;}).join('')}</div></div>`;
+  }
+  document.getElementById('progBody').innerHTML=html||`<div style="text-align:center;padding:32px;color:var(--muted);">No projects.</div>`;
+}
+
+// ═══════ SETTINGS ═══════
+function renderSettings(){
+  const s=getSettings();
+  document.getElementById('settingsBody').innerHTML=`
+    <div class="settings-section">
+      <div class="settings-section-head">Organisation</div>
+      <div class="settings-section-body">
+        <div class="settings-label" style="margin-bottom:4px;">Trust / Organisation Name</div>
+        <input class="fi" id="set-orgName" value="${esc(s.orgName)}" placeholder="Organisation name" style="background:var(--card);">
+      </div>
+    </div>
+    <div class="settings-section">
+      <div class="settings-section-head">Programmes</div>
+      <div class="settings-section-body">
+        <div class="settings-label" style="margin-bottom:4px;">Define programme groupings</div>
+        <div class="tag-list" id="progTagList">${s.programmes.map((p,i)=>`<div class="prog-tag">${esc(p)}<button class="prog-tag-del" onclick="delProgramme(${i})">✕</button></div>`).join('')}</div>
+        <div class="add-row"><input class="add-input" id="newProgInput" placeholder="e.g. EPR, Infrastructure…" onkeydown="if(event.key==='Enter')addProgramme()"><button class="add-btn" onclick="addProgramme()">Add</button></div>
+      </div>
+    </div>
+    <div class="settings-section">
+      <div class="settings-section-head">Board Names</div>
+      <div class="settings-section-body">
+        <div class="settings-label" style="margin-bottom:4px;">Available board names for export cover slide</div>
+        <div class="tag-list" id="boardTagList">${s.boards.map((b,i)=>`<div class="board-tag">${esc(b)}<button class="board-tag-del" onclick="delBoard(${i})">✕</button></div>`).join('')}</div>
+        <div class="add-row"><input class="add-input" id="newBoardInput" placeholder="e.g. Digital Oversight Group…" onkeydown="if(event.key==='Enter')addBoard()"><button class="add-btn" onclick="addBoard()">Add</button></div>
+      </div>
+    </div>
+    <button class="save-settings-btn" onclick="saveSettings()">💾 Save Settings</button>
+  `;
+}
+function addProgramme(){const inp=document.getElementById('newProgInput');const val=inp.value.trim();if(!val)return;const s=getSettings();if(!s.programmes.includes(val))s.programmes.push(val);persistS(s);inp.value='';renderSettings();}
+function delProgramme(i){const s=getSettings();s.programmes.splice(i,1);persistS(s);renderSettings();}
+function addBoard(){const inp=document.getElementById('newBoardInput');const val=inp.value.trim();if(!val)return;const s=getSettings();if(!s.boards.includes(val))s.boards.push(val);persistS(s);inp.value='';renderSettings();}
+function delBoard(i){const s=getSettings();s.boards.splice(i,1);persistS(s);renderSettings();}
+function saveSettings(){const s=getSettings();const el=document.getElementById('set-orgName');if(el)s.orgName=el.value.trim()||s.orgName;persistS(s);showToast('✓ Settings saved');}
+
+// ═══════ PROJECT LIST ═══════
+function setListFilter(f,btn){listFilter=f;document.querySelectorAll('.rag-filter-row .rf-btn').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');renderProjectList();}
+function renderProjectList(){
+  const data=load();const q=(document.getElementById('searchBox').value||'').toLowerCase();
+  let items=Object.values(data).filter(p=>!q||(p.ref||'').toLowerCase().includes(q)||(p.name||'').toLowerCase().includes(q)||(p.pm||'').toLowerCase().includes(q)).sort((a,b)=>(a.ref||'').localeCompare(b.ref||''));
+  if(listFilter!=='all')items=items.filter(p=>(getLatestReport(p)?.rag||'none').toLowerCase()===listFilter);
+  document.getElementById('topPresentBtn').style.display=ssSelected.size>0?'':'none';
+  const el=document.getElementById('projList');
+  if(!items.length){el.innerHTML=`<div class="empty-list"><div class="empty-list-icon">📋</div><h2>${q||listFilter!=='all'?'No matches':'No projects yet'}</h2><p>${q||listFilter!=='all'?'Try adjusting your filter.':'Tap "+ New Project" to get started.'}</p></div>`;return;}
+  el.innerHTML=items.map(p=>{
+    const lr=getLatestReport(p);const rag=(lr?.rag||'none').toLowerCase();const ragLabel={green:'GREEN',amber:'AMBER',red:'RED',none:'—'}[rag]||'—';
+    const repCount=Object.keys(p.reports||{}).length;const isSel=ssSelected.has(p.id);
+    return`<div class="proj-card${isSel?' sel':''}" onclick="projCardClick('${p.id}')">
+      ${isSel?`<div class="check-mark">✓</div>`:`<div class="rag-circle ${rag}">${ragLabel}</div>`}
+      <div class="proj-card-body">
+        <div class="proj-card-ref">${esc(p.ref||'NO REF')}</div>
+        <div class="proj-card-name">${esc(p.name||'Untitled')}</div>
+        <div class="proj-card-meta">PM: ${esc(p.pm||'—')} · ${repCount} report${repCount===1?'':'s'}</div>
+      </div>
+      <div class="proj-card-arrow">${isSel?'':'›'}</div>
+    </div>`;
+  }).join('');
+}
+function projCardClick(id){
+  if(ssMode){if(ssSelected.has(id))ssSelected.delete(id);else ssSelected.add(id);const n=ssSelected.size;document.getElementById('smGo').disabled=n===0;document.getElementById('smGo').textContent=`Present (${n})`;document.getElementById('smText').textContent=n===0?'Tap projects to select':`${n} selected`;document.getElementById('topPresentBtn').style.display=n>0?'':'none';renderProjectList();}
+  else openProjectDetail(id);
+}
+function toggleSSMode(){ssMode=true;ssSelected.clear();document.getElementById('ssModeBar').classList.add('active');document.getElementById('presentModeBtn').style.display='none';renderProjectList();}
+function cancelSSMode(){ssMode=false;ssSelected.clear();document.getElementById('ssModeBar').classList.remove('active');document.getElementById('presentModeBtn').style.display='';document.getElementById('topPresentBtn').style.display='none';renderProjectList();}
+
+// ═══════ PROJECT DETAIL ═══════
+function openProjectDetail(id){curProjectId=id;renderDetail(id);showView('viewDetail');}
+function renderDetail(id){
+  const data=load();const p=data[id];if(!p)return;
+  document.getElementById('dTopRef').textContent=p.ref||'';
+  document.getElementById('dTopName').textContent=p.name||'Untitled';
+  const reports=sortedReports(p);
+  let html=`<button class="new-report-btn" onclick="createNewReport('${id}')">＋ New Monthly Report</button>`;
+  if(reports.length){
+    html+=`<div class="detail-section-title">Report History (${reports.length})</div>`;
+    html+=reports.map((r,i)=>{
+      const rag=(r.rag||'none').toLowerCase();const prev=reports[i+1];
+      const change=prev?getRagChangeDirect(rag,(prev.rag||'none').toLowerCase()):i===0?'new':'same';
+      const period=r.period?periodLabel(r.period):(r.createdAt?new Date(r.createdAt).toLocaleDateString('en-GB',{month:'long',year:'numeric'}):'Unknown');
+      const saved=r.lastSaved?'Saved '+new Date(r.lastSaved).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}):'Not saved';
+      return`<div class="rhc" onclick="openReport('${id}','${r.id}')">
+        <div class="rhc-body"><div class="rhc-month">${period}</div><div class="rhc-sub">${saved}</div></div>
+        <div class="rhc-right"><span class="rag-badge ${rag}">${rag==='none'?'No RAG':rag.toUpperCase()}</span><span class="change-chip ${change}">${{improved:'↑ Improved',worsened:'↓ Worsened',same:'→ Same',new:'★ New'}[change]||''}</span></div>
+        <div style="color:var(--muted);font-size:17px;margin-left:4px;">›</div>
+      </div>`;
+    }).join('');
+  }else{html+=`<div style="text-align:center;padding:28px;color:var(--muted);font-size:14px;">No reports yet. Create your first monthly report above.</div>`;}
+  // Programme selector
+  const s=getSettings();
+  if(s.programmes.length){
+    const cur=p.programme||'';
+    html+=`<div class="detail-section-title">Programme</div>
+      <select class="fsel" onchange="assignProgramme('${id}',this.value)" style="background:var(--card);">
+        <option value="">— Unassigned —</option>
+        ${s.programmes.map(pg=>`<option value="${esc(pg)}"${cur===pg?' selected':''}>${esc(pg)}</option>`).join('')}
+      </select>`;
+  }
+  html+=`<div style="margin-top:8px;"><button onclick="promptDeleteProject('${id}')" style="width:100%;background:#fde8e7;color:var(--red);border:1.5px solid #fbd5d3;border-radius:12px;padding:12px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;">🗑 Delete Project &amp; All Reports</button></div>`;
+  document.getElementById('detailBody').innerHTML=html;
+}
+function getRagChangeDirect(cur,prev){if(cur===prev)return'same';const s={red:0,amber:1,none:2,green:3};return(s[cur]||0)>(s[prev]||0)?'improved':'worsened';}
+function assignProgramme(id,val){const data=load();if(data[id]){data[id].programme=val;persist(data);}}
+
+// ═══════ REPORT EDITOR ═══════
+function openReport(projectId,reportId){curProjectId=projectId;curReportId=reportId;renderEditor();showView('viewEditor');}
+function createNewReport(projectId){
+  const data=load();const p=data[projectId];if(!p)return;
+  const lastR=getLatestReport(p);const rid='r'+Date.now();
+  const now=new Date();const thisPeriod=now.toISOString().slice(0,7);
+  const newR=lastR?{...lastR,id:rid,createdAt:now.toISOString(),lastSaved:null,period:thisPeriod,reportDate:''}:{id:rid,createdAt:now.toISOString(),period:thisPeriod,rag:'',risks:[{desc:'',type:'Risk',mitigation:'',owner:'',rag:'none'}]};
+  if(!p.reports)p.reports={};p.reports[rid]=newR;persist(data);
+  showToast('New report created — previous data pre-filled');
+  openReport(projectId,rid);
+}
+function toggleQuickMode(){quickMode=!quickMode;renderEditor();}
+function exitQuickMode(){quickMode=false;renderEditor();}
+function getChangedSections(prev,cur){
+  if(!prev)return new Set();const c=new Set();
+  if((prev.rag||'')!==(cur.rag||'')||(prev.ragSummary||'')!==(cur.ragSummary||''))c.add('rag');
+  if((prev.escalations||'')!==(cur.escalations||''))c.add('escalations');
+  if((prev.description||'')!==(cur.description||''))c.add('description');
+  if((prev.benefits||'')!==(cur.benefits||''))c.add('benefits');
+  if((prev.m1phase||'')!==(cur.m1phase||'')||(prev.m1rag||'')!==(cur.m1rag||'')||(prev.m1delay||'')!==(cur.m1delay||'')||(prev.m2phase||'')!==(cur.m2phase||'')||(prev.m2rag||'')!==(cur.m2rag||''))c.add('milestones');
+  if((prev.achievements||'')!==(cur.achievements||''))c.add('achievements');
+  if((prev.targets||'')!==(cur.targets||''))c.add('targets');
+  if(JSON.stringify(prev.risks||[])!==JSON.stringify(cur.risks||[]))c.add('risks');
+  return c;
+}
+function renderEditor(){
+  const data=load();const p=data[curProjectId];const r=p?.reports?.[curReportId];if(!r)return;
+  document.getElementById('eTopRef').textContent=p.ref||'';
+  document.getElementById('eTopName').textContent=p.name||'Untitled';
+  const prevR=getPrevReport(p,curReportId);
+  const changed=quickMode?getChangedSections(prevR,r):new Set();
+  const risks=(r.risks&&r.risks.length)?r.risks:[{desc:'',type:'Risk',mitigation:'',owner:'',rag:'none'}];
+  const lastSaved=r.lastSaved?new Date(r.lastSaved).toLocaleString('en-GB'):'Not yet saved';
+  const periodOpts=getPeriods().map(pp=>`<option value="${pp.val}"${r.period===pp.val?' selected':''}>${pp.lbl}</option>`).join('');
+  const changeSummary=prevR?buildChangeSummary(prevR,r):null;
+  const qBar=quickMode?`<div class="quick-mode-bar"><div class="qm-text">⚡ Quick Update — sections with no changes are collapsed. Tap ▶ to expand any.</div><button class="qm-exit" onclick="exitQuickMode()">Show All</button></div>`:'';
+  const sCls=(key)=>quickMode&&!changed.has(key)?' collapsed':'';
+  const sBadge=(key)=>quickMode&&changed.has(key)?'<span class="changed-badge">CHANGED</span>':'';
+  const sTog=(key)=>`<button class="section-toggle" onclick="this.closest('.section').classList.toggle('collapsed')">${quickMode&&!changed.has(key)?'▶':'▼'}</button>`;
+
+  document.getElementById('editorBody').innerHTML=qBar+`
+    <div class="slide-hdr">
+      <div class="sh-org">${esc(getSettings().orgName)} · Digital PMO</div>
+      <div style="margin-bottom:2px;"><input class="sh-ref-in" id="s_ref" value="${esc(p.ref||'')}" placeholder="PJ0000" maxlength="20"></div>
+      <input class="sh-name-in" id="s_name" value="${esc(p.name||'')}" placeholder="Project name…">
+      <div class="rag-row">
+        <div class="rag-lbl">RAG:</div>
+        <div class="rag-chips">
+          <button class="rag-chip${r.rag==='green'?' sel-green':''}" onclick="setRAG('green',this)">GREEN</button>
+          <button class="rag-chip${r.rag==='amber'?' sel-amber':''}" onclick="setRAG('amber',this)">AMBER</button>
+          <button class="rag-chip${r.rag==='red'?' sel-red':''}" onclick="setRAG('red',this)">RED</button>
+        </div>
+      </div>
+      <div class="period-row">
+        <div class="period-lbl">Reporting Period:</div>
+        <select class="period-sel" id="s_period">${periodOpts}</select>
+      </div>
+    </div>
+    <div class="save-status">
+      <div class="save-dot${r.lastSaved?' saved':''}" id="saveDot"></div>
+      <span id="savedLbl">${lastSaved}</span>
+    </div>
+    ${changeSummary?`<div class="change-banner"><div class="change-banner-head" onclick="toggleChangeBanner()"><span>🔄</span><div class="cb-title">Changes from ${pStr(prevR)||'previous report'}</div><div class="cb-toggle" id="cbToggle">${changeBannerOpen?'▲ Hide':'▼ Show'}</div></div><div id="changeBannerBody" style="${changeBannerOpen?'':'display:none;'}">${changeSummary}</div></div>`:''}
+    <div class="section${sCls('details')}">
+      <div class="section-head"><div class="sec-num">1</div><div class="sec-title">Project Details${sBadge('details')}</div>${sTog('details')}</div>
+      <div class="section-body">
+        <div class="field"><div class="fl">Senior Responsible Officer (SRO)</div><input class="fi" id="s_sro" value="${esc(r.sro||'')}" placeholder="Name…"></div>
+        <div class="field"><div class="fl">Clinical Responsible Officer (CRO)</div><input class="fi" id="s_cro" value="${esc(r.cro||'')}" placeholder="Name…"></div>
+        <div class="field"><div class="fl">Project Manager (PM)</div><input class="fi" id="s_pm" value="${esc(r.pm||p.pm||'')}" placeholder="Name…"></div>
+        <div class="field"><div class="fl">Date of Report</div><input class="fi" id="s_reportDate" type="date" value="${r.reportDate||''}"></div>
+        <div class="field-2">
+          <div class="field"><div class="fl">Initiation Date</div><input class="fi" id="s_initDate" type="date" value="${r.initDate||''}"></div>
+          <div class="field"><div class="fl">Original Go-Live</div><input class="fi" id="s_goLive" type="date" value="${r.goLive||''}"></div>
+        </div>
+        <div class="field-2">
+          <div class="field"><div class="fl">Revised Go-Live</div><input class="fi" id="s_revisedGoLive" type="date" value="${r.revisedGoLive||''}"></div>
+          <div class="field"><div class="fl">Completion Date</div><input class="fi" id="s_completionDate" type="date" value="${r.completionDate||''}"></div>
+        </div>
+        <div class="field"><div class="fl">Benefits Register Link</div><input class="fi" id="s_benefitsLink" type="url" value="${esc(r.benefitsLink||'')}" placeholder="SharePoint URL…" inputmode="url"></div>
+      </div>
+    </div>
+    <div class="section${sCls('rag')}">
+      <div class="section-head"><div class="sec-num">2</div><div class="sec-title">RAG Summary${sBadge('rag')}</div>${sTog('rag')}</div>
+      <div class="section-body"><div class="field"><textarea class="fta" id="s_ragSummary" placeholder="Supporting summary. If Amber/Red detail critical path impact (Internal/External Resource, Funding, Technical Dependency, Physical/Environment, Other)…">${esc(r.ragSummary||'')}</textarea></div></div>
+    </div>
+    <div class="section${sCls('escalations')}">
+      <div class="section-head"><div class="sec-num">3</div><div class="sec-title">Key Escalations${sBadge('escalations')}</div>${sTog('escalations')}</div>
+      <div class="section-body"><div class="field"><textarea class="fta" id="s_escalations" placeholder="Major issues or blockers and requested outcome…">${esc(r.escalations||'')}</textarea></div></div>
+    </div>
+    <div class="section${sCls('description')}">
+      <div class="section-head"><div class="sec-num">4</div><div class="sec-title">Project Description &amp; Objectives${sBadge('description')}</div>${sTog('description')}</div>
+      <div class="section-body"><div class="field"><textarea class="fta" id="s_description" placeholder="High-level summary and key objectives…">${esc(r.description||'')}</textarea></div></div>
+    </div>
+    <div class="section${sCls('benefits')}">
+      <div class="section-head"><div class="sec-num">5</div><div class="sec-title">Project Benefits Summary${sBadge('benefits')}</div>${sTog('benefits')}</div>
+      <div class="section-body"><div class="field"><textarea class="fta" id="s_benefits" placeholder="Top benefits expected to be delivered…">${esc(r.benefits||'')}</textarea></div></div>
+    </div>
+    <div class="section${sCls('milestones')}">
+      <div class="section-head"><div class="sec-num">6</div><div class="sec-title">Next 2 Major Milestones${sBadge('milestones')}</div>${sTog('milestones')}</div>
+      <div class="section-body">
+        <div class="ms-card"><div class="ms-card-head">🔵 Current Milestone</div>
+          <div class="ms-card-body">
+            <div class="field"><div class="fl">Phase</div><select class="fsel" id="s_m1phase">${mileOpts(r.m1phase||'')}</select></div>
+            <div class="field-2"><div class="field"><div class="fl">Original Date</div><input class="fi" type="date" id="s_m1orig" value="${r.m1orig||''}"></div><div class="field"><div class="fl">Revised Date</div><input class="fi" type="date" id="s_m1revised" value="${r.m1revised||''}"></div></div>
+            <div class="field"><div class="fl">Status</div>${rcBtn('s_m1rag',r.m1rag||'none')}</div>
+            <div class="field"><div class="fl">Delay Explanation</div><textarea class="fta" style="min-height:58px;" id="s_m1delay" placeholder="Reason if delayed…">${esc(r.m1delay||'')}</textarea></div>
+          </div>
+        </div>
+        <div class="ms-card"><div class="ms-card-head">⚪ Next Milestone</div>
+          <div class="ms-card-body">
+            <div class="field"><div class="fl">Phase</div><select class="fsel" id="s_m2phase">${mileOpts(r.m2phase||'')}</select></div>
+            <div class="field-2"><div class="field"><div class="fl">Original Date</div><input class="fi" type="date" id="s_m2orig" value="${r.m2orig||''}"></div><div class="field"><div class="fl">Revised Date</div><input class="fi" type="date" id="s_m2revised" value="${r.m2revised||''}"></div></div>
+            <div class="field"><div class="fl">Status</div>${rcBtn('s_m2rag',r.m2rag||'none')}</div>
+            <div class="field"><div class="fl">Delay Explanation</div><textarea class="fta" style="min-height:58px;" id="s_m2delay" placeholder="Reason if delayed…">${esc(r.m2delay||'')}</textarea></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="section${sCls('achievements')}">
+      <div class="section-head"><div class="sec-num">7</div><div class="sec-title">Key Achievements This Period${sBadge('achievements')}</div>${sTog('achievements')}</div>
+      <div class="section-body"><div class="field"><textarea class="fta" id="s_achievements" placeholder="Key achievements or decisions since last report…">${esc(r.achievements||'')}</textarea></div></div>
+    </div>
+    <div class="section${sCls('targets')}">
+      <div class="section-head"><div class="sec-num">8</div><div class="sec-title">Key Targets Next Period${sBadge('targets')}</div>${sTog('targets')}</div>
+      <div class="section-body"><div class="field"><textarea class="fta" id="s_targets" placeholder="Key targets before next report…">${esc(r.targets||'')}</textarea></div></div>
+    </div>
+    <div class="section${sCls('risks')}">
+      <div class="section-head"><div class="sec-num">9</div><div class="sec-title">Key Delivery Risks &amp; Issues${sBadge('risks')}</div>${sTog('risks')}</div>
+      <div class="section-body">
+        <div id="riskList">${risks.map((r2,i)=>riskCard(r2,i)).join('')}</div>
+        <button class="add-risk-btn" onclick="addRisk()">＋ Add Risk / Issue</button>
+      </div>
+    </div>
+    <div style="height:14px;"></div>`;
+  document.getElementById('editorBody').querySelectorAll('input,textarea,select').forEach(el=>{el.addEventListener('input',markDirty);el.addEventListener('change',markDirty);});
+  dirty=false;
+}
+function buildChangeSummary(prev,cur){
+  const fields=[{key:'rag',label:'RAG Status',fmt:v=>v?v.toUpperCase():'None'},{key:'ragSummary',label:'RAG Summary'},{key:'escalations',label:'Escalations'},{key:'m1phase',label:'Current Phase'},{key:'m1rag',label:'Milestone RAG',fmt:v=>v?v.toUpperCase():'None'},{key:'revisedGoLive',label:'Revised Go-Live',fmt:v=>fmt(v)},{key:'achievements',label:'Achievements'},{key:'targets',label:'Targets'}];
+  const rows=fields.map(f=>{const pv=(prev[f.key]||'').toString().trim(),cv=(cur[f.key]||'').toString().trim();if(pv===cv)return null;const fmtV=f.fmt||(v=>v);const trunc=(s,n=60)=>s.length>n?s.slice(0,n)+'…':s;return`<div class="change-row"><div class="cr-field">${f.label}</div><div class="cr-vals"><div class="cr-old">${esc(trunc(pv?fmtV(pv):'(empty)'))}</div><div class="cr-new">${esc(trunc(cv?fmtV(cv):'(empty)'))}</div></div></div>`;}).filter(Boolean);
+  if(!rows.length)return`<div class="change-row"><div style="padding:4px 12px;font-size:11px;color:var(--muted);font-style:italic;">No changes yet from previous report</div></div>`;
+  return rows.join('');
+}
+function toggleChangeBanner(){changeBannerOpen=!changeBannerOpen;const body=document.getElementById('changeBannerBody'),toggle=document.getElementById('cbToggle');if(body)body.style.display=changeBannerOpen?'':'none';if(toggle)toggle.textContent=changeBannerOpen?'▲ Hide':'▼ Show';}
+
+// ═══════ FORM HELPERS ═══════
+function rcBtn(id,val){const l={none:'Tap to set',green:'🟢 GREEN',amber:'🟡 AMBER',red:'🔴 RED'};return`<button class="rc-btn ${val}" id="${id}" onclick="cycleRC('${id}')">${l[val]||'Tap to set'}</button>`;}
+function cycleRC(id){const el=document.getElementById(id);const o=['none','green','amber','red'];const l={none:'Tap to set',green:'🟢 GREEN',amber:'🟡 AMBER',red:'🔴 RED'};const c=o.indexOf([...el.classList].find(x=>o.includes(x))||'none');const n=o[(c+1)%o.length];el.className=`rc-btn ${n}`;el.textContent=l[n];markDirty();}
+function setRAG(val,btn){document.querySelectorAll('.rag-chip').forEach(b=>b.className='rag-chip');btn.className=`rag-chip sel-${val}`;markDirty();}
+function mileOpts(sel){return['','Procurement Phase','Initiation & Planning Phase','Build Phase','Testing & Training Phase','Go Live Phase','Rollout Phase','Project Closure Phase'].map(v=>`<option value="${v}"${sel===v?' selected':''}>${v||'— Select phase —'}</option>`).join('');}
+function riskCard(r,i){const rv=r.rag||'none';const rl={none:'Tap to set',green:'🟢 GREEN',amber:'🟡 AMBER',red:'🔴 RED'};return`<div class="risk-card"><div class="risk-card-head"><div class="risk-num-lbl">Risk / Issue ${i+1}</div><button class="risk-del" onclick="delRisk(${i})">✕</button></div><div class="field"><div class="fl">Description</div><input class="fi" data-ri="${i}" data-rf="desc" value="${esc(r.desc||'')}" placeholder="Short description…"></div><div class="field"><div class="fl">Type</div><select class="fsel" data-ri="${i}" data-rf="type"><option${(r.type||'Risk')==='Risk'?' selected':''}>Risk</option><option${r.type==='Issue'?' selected':''}>Issue</option></select></div><div class="field"><div class="fl">Mitigation</div><input class="fi" data-ri="${i}" data-rf="mitigation" value="${esc(r.mitigation||'')}" placeholder="Mitigation…"></div><div class="field"><div class="fl">Owner</div><input class="fi" data-ri="${i}" data-rf="owner" value="${esc(r.owner||'')}" placeholder="Owner…"></div><div class="field"><div class="fl">RAG</div><button class="rc-btn ${rv}" id="rr_rag_${i}" onclick="cycleRC('rr_rag_${i}')">${rl[rv]}</button></div></div>`;}
+function addRisk(){const risks=getRisks();risks.push({desc:'',type:'Risk',mitigation:'',owner:'',rag:'none'});const rl=document.getElementById('riskList');rl.innerHTML=risks.map((r,i)=>riskCard(r,i)).join('');rl.querySelectorAll('input,select').forEach(el=>{el.addEventListener('input',markDirty);el.addEventListener('change',markDirty);});markDirty();}
+function delRisk(i){let risks=getRisks();risks=risks.length<=1?[{desc:'',type:'Risk',mitigation:'',owner:'',rag:'none'}]:risks.filter((_,j)=>j!==i);const rl=document.getElementById('riskList');rl.innerHTML=risks.map((r,j)=>riskCard(r,j)).join('');rl.querySelectorAll('input,select').forEach(el=>{el.addEventListener('input',markDirty);el.addEventListener('change',markDirty);});markDirty();}
+function getRisks(){const out=[];document.querySelectorAll('[data-ri]').forEach(el=>{const i=parseInt(el.dataset.ri);if(!out[i])out[i]={};out[i][el.dataset.rf]=el.value;});out.forEach((r,i)=>{const b=document.getElementById(`rr_rag_${i}`);if(b)r.rag=[...b.classList].find(c=>['green','amber','red','none'].includes(c))||'none';});return out;}
+function getFormData(){const gv=id=>{const e=document.getElementById(id);return e?e.value:'';};const rag=document.querySelector('.rag-chip.sel-green')?'green':document.querySelector('.rag-chip.sel-amber')?'amber':document.querySelector('.rag-chip.sel-red')?'red':'';const rcv=id=>{const e=document.getElementById(id);return e?([...e.classList].find(c=>['green','amber','red','none'].includes(c))||'none'):'none';};return{sro:gv('s_sro'),cro:gv('s_cro'),pm:gv('s_pm'),period:gv('s_period'),reportDate:gv('s_reportDate'),initDate:gv('s_initDate'),goLive:gv('s_goLive'),revisedGoLive:gv('s_revisedGoLive'),completionDate:gv('s_completionDate'),benefitsLink:gv('s_benefitsLink'),rag,ragSummary:gv('s_ragSummary'),escalations:gv('s_escalations'),description:gv('s_description'),benefits:gv('s_benefits'),m1phase:gv('s_m1phase'),m1orig:gv('s_m1orig'),m1revised:gv('s_m1revised'),m1rag:rcv('s_m1rag'),m1delay:gv('s_m1delay'),m2phase:gv('s_m2phase'),m2orig:gv('s_m2orig'),m2revised:gv('s_m2revised'),m2rag:rcv('s_m2rag'),m2delay:gv('s_m2delay'),achievements:gv('s_achievements'),targets:gv('s_targets'),risks:getRisks()};}
+
+// ═══════ SAVE ═══════
+function saveReport(){const data=load();const p=data[curProjectId];if(!p||!p.reports||!p.reports[curReportId])return;Object.assign(p.reports[curReportId],getFormData());p.reports[curReportId].lastSaved=new Date().toISOString();const ref=document.getElementById('s_ref'),name=document.getElementById('s_name');if(ref)p.ref=ref.value;if(name)p.name=name.value;persist(data);dirty=false;const dot=document.getElementById('saveDot'),lbl=document.getElementById('savedLbl');if(dot)dot.classList.add('saved');if(lbl)lbl.textContent='Saved at '+new Date().toLocaleTimeString('en-GB');document.getElementById('eTopRef').textContent=p.ref||'';document.getElementById('eTopName').textContent=p.name||'';const prevR=getPrevReport(p,curReportId);const bdy=document.getElementById('changeBannerBody');if(bdy&&prevR)bdy.innerHTML=buildChangeSummary(prevR,p.reports[curReportId]);showToast('✓ Report saved');}
+function saveCurrentSilent(){const data=load();const p=data[curProjectId];if(!p||!p.reports||!p.reports[curReportId]||!document.getElementById('s_sro'))return;Object.assign(p.reports[curReportId],getFormData());p.reports[curReportId].lastSaved=new Date().toISOString();const ref=document.getElementById('s_ref'),name=document.getElementById('s_name');if(ref)p.ref=ref.value;if(name)p.name=name.value;persist(data);dirty=false;}
+
+// ═══════ BOARD PICKER ═══════
+function populateBoardPicker(){
+  const s=getSettings();const el=document.getElementById('boardPicker');if(!el)return;
+  const boards=['(No board name)',...s.boards];
+  el.innerHTML=boards.map((b,i)=>{const val=i===0?'':b;const isSel=(i===0&&!selectedBoard)||selectedBoard===val;return`<label class="board-opt${isSel?' selected':''}" onclick="selectBoard('${esc(val)}',this)"><input type="radio" name="boardPick" value="${esc(val)}"${isSel?' checked':''}><span class="board-opt-lbl">${esc(b)}</span></label>`;}).join('');
+}
+function selectBoard(val,lbl){selectedBoard=val;document.querySelectorAll('.board-opt').forEach(el=>el.classList.remove('selected'));lbl.classList.add('selected');}
+
+// ═══════ SLIDESHOW ═══════
+function updateSSFilter(cb){const val=cb.value;const opt=cb.closest('.ss-filter-opt');if(cb.checked){ssFilterRAGs.add(val);opt.classList.add('selected');}else{ssFilterRAGs.delete(val);opt.classList.remove('selected');}}
+function openSSFilterSheet(){if(ssSelected.size===0){showToast('Select at least one project first');return;}populateBoardPicker();document.getElementById('ssFilterModal').classList.add('open');}
+function launchSlideshow(){closeModal('ssFilterModal');startSlideshow();}
+function startSlideshow(){
+  const data=load();let ids=[...ssSelected];if(!ids.length)ids=Object.keys(data);if(!ids.length){showToast('No projects to present');return;}
+  ssSlides=[];
+  ids.forEach(pid=>{const p=data[pid];if(!p)return;const r=getLatestReport(p);const rag=(r?.rag||'none').toLowerCase();if(ssFilterRAGs.has(rag))ssSlides.push({project:p,report:r});});
+  if(!ssSlides.length){showToast('No projects match the selected filter');return;}
+  ssCur=0;cancelSSMode();renderSSSlide();buildSSDots();
+  document.getElementById('ssOverlay').classList.add('active');document.body.style.overflow='hidden';
+}
+function closeSlideshow(){document.getElementById('ssOverlay').classList.remove('active');document.body.style.overflow='';}
+function ssNav(dir){ssCur=Math.max(0,Math.min(ssSlides.length-1,ssCur+dir));renderSSSlide();buildSSDots();}
+function ssCanvasClick(e){const rect=e.currentTarget.getBoundingClientRect();const x=e.clientX-rect.left;if(x>rect.width*.66)ssNav(1);else if(x<rect.width*.33)ssNav(-1);else document.getElementById('ssTopbar').classList.toggle('hidden');}
+function buildSSDots(){const dots=document.getElementById('ssDots');dots.innerHTML=ssSlides.map((_,i)=>`<div class="ss-dot${i===ssCur?' active':''}"></div>`).join('');document.getElementById('ssCtr').textContent=`${ssCur+1} / ${ssSlides.length}`;document.getElementById('ssPrev').disabled=ssCur===0;document.getElementById('ssNext').disabled=ssCur===ssSlides.length-1;}
+function renderSSSlide(){
+  const{project:p,report:r}=ssSlides[ssCur];const canvas=document.getElementById('ssCanvas');
+  if(!r){canvas.innerHTML=`<div class="ss-slide" style="padding:40px;text-align:center;color:var(--muted);"><div style="font-size:36px;margin-bottom:14px;">📋</div><div style="font-family:'Playfair Display',serif;font-size:20px;color:var(--blue);margin-bottom:8px;">${esc(p.ref||'')} ${esc(p.name||'')}</div><div>No report submitted yet.</div></div>`;return;}
+  const allReports=sortedReports(p);const idx=allReports.findIndex(x=>x.id===r.id);const prevR=idx>=0&&idx<allReports.length-1?allReports[idx+1]:null;
+  const rag=(r.rag||'none').toLowerCase();const ragLabel={green:'GREEN',amber:'AMBER',red:'RED',none:'No Status'}[rag]||'';
+  const period=pStr(r);const prevRag=prevR?(prevR.rag||'none').toLowerCase():null;
+  const mt=v=>!v||!v.trim();const risks=(r.risks||[]).filter(rk=>rk.desc);
+  canvas.innerHTML=`<div class="ss-slide">
+    <div class="ssh"><div class="ssh-org">${esc(getSettings().orgName)} · Digital PMO</div><div class="ssh-ref">${esc(p.ref||'')}</div><div class="ssh-name">${esc(p.name||'Untitled')}</div>
+      <div class="ssh-meta"><div class="ss-rag-pill ${rag}">${ragLabel}</div>${period?`<div class="ss-period">${period}</div>`:''}${prevRag&&prevRag!==rag?`<div class="ss-prev-rag">(was ${prevRag.toUpperCase()})</div>`:''}</div></div>
+    <div class="ss-people"><div class="ss-person"><div class="ss-plbl">SRO</div><div class="ss-pval">${esc(r.sro)||'—'}</div></div><div class="ss-person"><div class="ss-plbl">CRO</div><div class="ss-pval">${esc(r.cro)||'—'}</div></div><div class="ss-person"><div class="ss-plbl">Project Manager</div><div class="ss-pval">${esc(r.pm||p.pm)||'—'}</div></div></div>
+    <div class="ss-dates"><div class="ss-date"><div class="ss-dlbl">Initiation</div><div class="ss-dval">${fmt(r.initDate)}</div></div><div class="ss-date"><div class="ss-dlbl">Original Go-Live</div><div class="ss-dval">${fmt(r.goLive)}</div></div><div class="ss-date"><div class="ss-dlbl">Revised Go-Live</div><div class="ss-dval">${fmt(r.revisedGoLive)}</div></div><div class="ss-date"><div class="ss-dlbl">Completion</div><div class="ss-dval">${fmt(r.completionDate)}</div></div></div>
+    <div class="ss-grid">
+      <div class="ss-cell full"><div class="ss-clbl"><div class="ss-ln">2</div>RAG Summary</div><div class="ss-ctext${mt(r.ragSummary)?' mt':''}">${mt(r.ragSummary)?'Not completed':esc(r.ragSummary)}</div></div>
+      <div class="ss-cell full"><div class="ss-clbl"><div class="ss-ln">3</div>Key Escalations</div><div class="ss-ctext${mt(r.escalations)?' mt':''}">${mt(r.escalations)?'None raised':esc(r.escalations)}</div></div>
+      <div class="ss-cell"><div class="ss-clbl"><div class="ss-ln">4</div>Description &amp; Objectives</div><div class="ss-ctext${mt(r.description)?' mt':''}">${mt(r.description)?'Not completed':esc(r.description)}</div></div>
+      <div class="ss-cell"><div class="ss-clbl"><div class="ss-ln">5</div>Benefits</div><div class="ss-ctext${mt(r.benefits)?' mt':''}">${mt(r.benefits)?'Not completed':esc(r.benefits)}</div></div>
+      <div class="ss-cell full"><div class="ss-clbl"><div class="ss-ln">6</div>Milestones</div>
+        <table class="ss-ms-table"><thead><tr><th></th><th>Phase</th><th>Original</th><th>Revised</th><th>Status</th><th>Notes</th></tr></thead>
+        <tbody><tr><td style="font-weight:700;color:var(--muted);font-size:9px;">Current</td><td>${esc(r.m1phase||'—')}</td><td>${fmt(r.m1orig)}</td><td>${fmt(r.m1revised)}</td><td><span class="ms-rag ${r.m1rag||'none'}">${(r.m1rag||'').toUpperCase()||'—'}</span></td><td>${esc(r.m1delay||'—')}</td></tr>
+        <tr><td style="font-weight:700;color:var(--muted);font-size:9px;">Next</td><td>${esc(r.m2phase||'—')}</td><td>${fmt(r.m2orig)}</td><td>${fmt(r.m2revised)}</td><td><span class="ms-rag ${r.m2rag||'none'}">${(r.m2rag||'').toUpperCase()||'—'}</span></td><td>${esc(r.m2delay||'—')}</td></tr></tbody></table>
+      </div>
+      <div class="ss-cell"><div class="ss-clbl"><div class="ss-ln">7</div>Achievements</div><div class="ss-ctext${mt(r.achievements)?' mt':''}">${mt(r.achievements)?'Not completed':esc(r.achievements)}</div></div>
+      <div class="ss-cell"><div class="ss-clbl"><div class="ss-ln">8</div>Targets</div><div class="ss-ctext${mt(r.targets)?' mt':''}">${mt(r.targets)?'Not completed':esc(r.targets)}</div></div>
+      ${risks.length?`<div class="ss-cell full"><div class="ss-clbl"><div class="ss-ln">9</div>Risks &amp; Issues</div><table class="ss-risk-table"><thead><tr><th>#</th><th>Description</th><th>Type</th><th>Mitigation</th><th>Owner</th><th>RAG</th></tr></thead><tbody>${risks.map((rk,i)=>`<tr><td style="font-weight:700;color:var(--muted);">${i+1}</td><td>${esc(rk.desc||'')}</td><td>${esc(rk.type||'')}</td><td>${esc(rk.mitigation||'')}</td><td>${esc(rk.owner||'')}</td><td><span class="ms-rag ${rk.rag||'none'}">${(rk.rag||'').toUpperCase()||'—'}</span></td></tr>`).join('')}</tbody></table></div>`:''}
+    </div>
+    <div class="ss-foot"><div class="ss-foot-l">${esc(getSettings().orgName)} · Digital PMO</div><div class="ss-foot-r">${esc(p.ref||'')} ${esc(p.name||'')}</div></div>
+  </div>`;
+  const slide=canvas.querySelector('.ss-slide');if(slide)slide.scrollTop=0;
+}
+
+// ═══════ CRUD ═══════
+function openNewModal(){['np_ref','np_name','np_pm'].forEach(id=>document.getElementById(id).value='');document.getElementById('newModal').classList.add('open');setTimeout(()=>document.getElementById('np_ref').focus(),200);}
+function createProject(){const ref=document.getElementById('np_ref').value.trim();const name=document.getElementById('np_name').value.trim();const pm=document.getElementById('np_pm').value.trim();if(!ref||!name){alert('Project reference and name are required.');return;}const data=load();const id='p'+Date.now();data[id]={id,ref,name,pm,reports:{}};persist(data);closeModal('newModal');openProjectDetail(id);}
+function promptDeleteReport(){delReportTarget={projectId:curProjectId,reportId:curReportId};const data=load();const p=data[curProjectId];const r=p?.reports?.[curReportId];const period=r?.period?periodLabel(r.period):(r?.createdAt?new Date(r.createdAt).toLocaleDateString('en-GB',{month:'long',year:'numeric'}):'this report');document.getElementById('delReportName').textContent=`"${p?.ref||''} — ${period}"`;document.getElementById('delReportModal').classList.add('open');}
+function confirmDeleteReport(){const data=load();const p=data[delReportTarget.projectId];if(p?.reports)delete p.reports[delReportTarget.reportId];persist(data);closeModal('delReportModal');dirty=false;renderDetail(delReportTarget.projectId);showView('viewDetail');showToast('Report deleted');}
+function promptDeleteProject(id){const data=load();const p=data[id];delProjTarget=id;document.getElementById('delProjName').textContent=`"${p?.ref||''} ${p?.name||''}"`;document.getElementById('delProjModal').classList.add('open');}
+function confirmDeleteProject(){const data=load();delete data[delProjTarget];persist(data);closeModal('delProjModal');dirty=false;switchTab('projects');showToast('Project deleted');}
+function exportJSON(){const blob=new Blob([JSON.stringify(load(),null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`HHFT_Projects_${new Date().toISOString().slice(0,10)}.json`;a.click();}
+function importJSON(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>{try{const imp=JSON.parse(ev.target.result);const n=Object.keys(imp).length;if(confirm(`Import ${n} project${n===1?'':'s'}? Merges with existing data.`)){const ex=load();Object.assign(ex,imp);persist(ex);renderDashboard();renderProjectList();showToast(`✓ ${n} project${n===1?'':'s'} imported`);}}catch{alert('Could not read file.');}};r.readAsText(f);e.target.value='';}
+
+// ═══════ EXPORT TO PPTX ═══════
+async function exportToPPTX(){
+  closeModal('ssFilterModal');showToast('Building PowerPoint…');
+  const data=load();const s=getSettings();
+  let ids=[...ssSelected];if(!ids.length)ids=Object.keys(data);
+  if(!ids.length){showToast('No projects to export');return;}
+  const incExec=document.getElementById('chk-exec')?.checked!==false;
+  const incEsc=document.getElementById('chk-esc')?.checked!==false;
+  const incGL=document.getElementById('chk-gl')?.checked!==false;
+  const orgName=s.orgName||'Hampshire Hospitals NHS Foundation Trust';
+  const allSlides=[];
+  ids.forEach(pid=>{const p=data[pid];if(!p)return;const r=getLatestReport(p);const rag=(r?.rag||'none').toLowerCase();if(ssFilterRAGs.has(rag))allSlides.push({project:p,report:r});});
+  if(!allSlides.length){showToast('No projects match filter');return;}
+  const C={blue:'003087',mid:'005EB8',light:'41B6E6',aqua:'00A9CE',green:'007F3B',greenBg:'D6F0E2',amber:'ED8B00',amberBg:'FDEECE',red:'DA291C',redBg:'FDE0DE',white:'FFFFFF',ink:'0D1B2E',slate:'3A5169',muted:'6B849A',border:'D8E8F5',strip:'F4F8FC'};
+  const rc=rag=>({green:C.green,amber:C.amber,red:C.red}[rag]||C.muted);
+  const rb=rag=>({green:C.greenBg,amber:C.amberBg,red:C.redBg}[rag]||'EEEEEE');
+  const rl=rag=>({green:'GREEN',amber:'AMBER',red:'RED'}[rag]||'NO STATUS');
+  const fmtD=d=>{if(!d)return'—';try{return new Date(d).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});}catch{return d;}};
+  let pres=new PptxGenJS();pres.layout='LAYOUT_WIDE';pres.title=orgName+' — Digital PMO Highlight Reports';
+  const W=13.3,H=7.5,M=0.35,HDR=1.45;
+  function addFooter(slide,p,r){slide.addShape(pres.shapes.RECTANGLE,{x:0,y:H-0.32,w:W,h:0.32,fill:{color:C.strip},line:{color:C.border,width:0.5}});slide.addText(orgName+' · Digital PMO · Confidential',{x:M,y:H-0.28,w:7,h:0.24,fontSize:8,color:C.muted,margin:0});const rStr=r?(tv(p.ref)+' '+tv(p.name)+(pStr(r)?'  ·  '+pStr(r):'')):(selectedBoard||orgName);slide.addText(rStr,{x:0,y:H-0.28,w:W-M,h:0.24,fontSize:8,color:C.muted,align:'right',margin:0});}
+  function addHeaderBand(slide,titleTxt,subtitleTxt){slide.addShape(pres.shapes.RECTANGLE,{x:0,y:0,w:W,h:HDR,fill:{color:C.blue},line:{color:C.blue}});slide.addShape(pres.shapes.RECTANGLE,{x:0,y:HDR-0.07,w:W*0.6,h:0.07,fill:{color:C.light},line:{color:C.light}});slide.addShape(pres.shapes.RECTANGLE,{x:W*0.6,y:HDR-0.07,w:W*0.4,h:0.07,fill:{color:C.aqua},line:{color:C.aqua}});slide.addShape(pres.shapes.RECTANGLE,{x:M,y:0.22,w:0.75,h:0.3,fill:{color:C.white},line:{color:C.white}});slide.addText('NHS',{x:M,y:0.22,w:0.75,h:0.3,fontSize:11,bold:true,color:C.blue,align:'center',valign:'middle',margin:0});slide.addText(orgName+' · Digital PMO',{x:M+0.85,y:0.22,w:9,h:0.3,fontSize:9,color:C.light,bold:true,charSpacing:1,valign:'middle',margin:0});slide.addText(titleTxt.toUpperCase(),{x:M,y:0.58,w:10,h:0.26,fontSize:10,bold:true,color:'9EC8E8',charSpacing:2,margin:0});slide.addText(subtitleTxt,{x:M,y:0.82,w:9.5,h:0.56,fontSize:20,color:C.white,bold:true,fontFace:'Georgia',margin:0});}
+  // Title slide
+  const ts=pres.addSlide();ts.background={color:C.blue};
+  ts.addShape(pres.shapes.RECTANGLE,{x:0,y:HDR-0.07,w:W*0.6,h:0.07,fill:{color:C.light},line:{color:C.light}});ts.addShape(pres.shapes.RECTANGLE,{x:W*0.6,y:HDR-0.07,w:W*0.4,h:0.07,fill:{color:C.aqua},line:{color:C.aqua}});
+  ts.addShape(pres.shapes.RECTANGLE,{x:M,y:0.45,w:0.85,h:0.34,fill:{color:C.white},line:{color:C.white}});ts.addText('NHS',{x:M,y:0.45,w:0.85,h:0.34,fontSize:13,bold:true,color:C.blue,align:'center',valign:'middle',margin:0});ts.addText(orgName,{x:M+1.0,y:0.45,w:10,h:0.34,fontSize:12,color:C.light,bold:true,valign:'middle',margin:0});
+  ts.addText('Digital PMO',{x:M,y:1.15,w:10,h:0.4,fontSize:12,color:C.light,bold:true,charSpacing:4,margin:0});ts.addText('Project Highlight Reports',{x:M,y:1.55,w:10,h:1.0,fontSize:34,color:C.white,bold:true,fontFace:'Georgia',margin:0});
+  const period0=allSlides.length>0&&allSlides[0].report?.period?periodLabel(allSlides[0].report.period):new Date().toLocaleDateString('en-GB',{month:'long',year:'numeric'});
+  ts.addText(period0,{x:M,y:2.7,w:8,h:0.45,fontSize:15,color:'AACCEE',margin:0});
+  if(selectedBoard)ts.addText('Prepared for: '+selectedBoard,{x:M,y:3.18,w:8,h:0.35,fontSize:13,color:'AACCEE',bold:true,margin:0});
+  ts.addText(allSlides.length+' project'+(allSlides.length===1?'':'s'),{x:M,y:3.62,w:5,h:0.32,fontSize:12,color:'AACCEE',margin:0});
+  let cg=0,ca=0,cr=0,cn=0;allSlides.forEach(({report:r})=>{const rg=(r?.rag||'none').toLowerCase();if(rg==='green')cg++;else if(rg==='amber')ca++;else if(rg==='red')cr++;else cn++;});
+  [{lbl:'Green',val:cg,col:C.green},{lbl:'Amber',val:ca,col:C.amber},{lbl:'Red',val:cr,col:C.red},{lbl:'None',val:cn,col:C.muted}].forEach((cd,i)=>{const x=W-5.4+i*1.3;ts.addShape(pres.shapes.RECTANGLE,{x,y:4.7,w:1.15,h:1.3,fill:{color:C.white,transparency:85},line:{color:C.white,transparency:70}});ts.addText(String(cd.val),{x,y:4.75,w:1.15,h:0.65,fontSize:30,bold:true,color:cd.col,align:'center',margin:0});ts.addText(cd.lbl,{x,y:5.45,w:1.15,h:0.3,fontSize:9,color:'AACCEE',align:'center',margin:0});});
+  ts.addText(orgName+' · Digital PMO · Confidential',{x:0,y:H-0.3,w:W,h:0.26,fontSize:9,color:'AACCEE',align:'center',margin:0});
+  // Executive Summary
+  if(incExec){const es=pres.addSlide();addHeaderBand(es,'Executive Summary','Portfolio RAG Status Overview');const bY=HDR+0.12,bH=H-bY-0.42;const cols=Math.min(4,Math.ceil(Math.sqrt(allSlides.length)));const rows=Math.ceil(allSlides.length/cols);const cw=(W-M*2)/cols;const ch=Math.min(bH/rows,0.72);allSlides.forEach(({project:p,report:r},idx)=>{const col=idx%cols;const row=Math.floor(idx/cols);const x=M+col*cw;const y=bY+row*(ch+0.06);const rag=(r?.rag||'none').toLowerCase();es.addShape(pres.shapes.RECTANGLE,{x,y,w:cw-0.08,h:ch,fill:{color:C.white},line:{color:C.border,width:0.5}});es.addShape(pres.shapes.RECTANGLE,{x,y,w:0.06,h:ch,fill:{color:rc(rag)},line:{color:rc(rag)}});es.addText(tv(p.ref),{x:x+0.12,y:y+0.06,w:cw-0.24,h:0.18,fontSize:8,bold:true,color:C.mid,margin:0});es.addText(tv(p.name)||'Untitled',{x:x+0.12,y:y+0.24,w:cw-0.24,h:ch-0.32,fontSize:tv(p.name).length>35?9:10,color:C.ink,bold:true,wrap:true,valign:'top',margin:0});});addFooter(es,null,null);}
+  // Escalations Summary
+  if(incEsc){const escs=allSlides.filter(({report:r})=>r&&tv(r.escalations));if(escs.length){const escSlide=pres.addSlide();addHeaderBand(escSlide,'Escalations Summary','Active Escalations Across Portfolio');const bY=HDR+0.12;const rowH=0.72;escs.slice(0,8).forEach(({project:p,report:r},i)=>{const y=bY+i*(rowH+0.08);const rag=(r?.rag||'none').toLowerCase();escSlide.addShape(pres.shapes.RECTANGLE,{x:M,y,w:W-M*2,h:rowH,fill:{color:C.white},line:{color:C.border,width:0.5}});escSlide.addShape(pres.shapes.RECTANGLE,{x:M,y,w:0.06,h:rowH,fill:{color:rc(rag)},line:{color:rc(rag)}});escSlide.addShape(pres.shapes.RECTANGLE,{x:M+0.14,y:y+0.12,w:1.1,h:0.46,fill:{color:rb(rag)},line:{color:rc(rag),width:0.5}});escSlide.addText(tv(p.ref),{x:M+0.14,y:y+0.12,w:1.1,h:0.22,fontSize:8,bold:true,color:rc(rag),align:'center',margin:0});escSlide.addText(rl(rag),{x:M+0.14,y:y+0.34,w:1.1,h:0.2,fontSize:7,bold:true,color:rc(rag),align:'center',margin:0});escSlide.addText(tv(p.name),{x:M+1.34,y:y+0.06,w:3.5,h:0.28,fontSize:10,bold:true,color:C.ink,margin:0});escSlide.addText(tv(r.escalations).slice(0,200),{x:M+1.34,y:y+0.34,w:W-M*2-1.44,h:0.32,fontSize:9,color:C.slate,wrap:true,margin:0});});addFooter(escSlide,null,null);}}
+  // Going Live
+  if(incGL){const now=new Date();const twoM=new Date(now.getFullYear(),now.getMonth()+2,1);const goingLive=[];allSlides.forEach(({project:p,report:r})=>{if(!r)return;const d=new Date(r.revisedGoLive||r.goLive||'');if(!isNaN(d)){const days=Math.round((d-now)/86400000);if(days>=-7&&d<twoM)goingLive.push({p,r,d,days});}});if(goingLive.length){goingLive.sort((a,b)=>a.d-b.d);const glSlide=pres.addSlide();addHeaderBand(glSlide,'Projects Going Live','Go-Live Dates — Next 60 Days');const bY=HDR+0.12;const hdrY=bY;glSlide.addShape(pres.shapes.RECTANGLE,{x:M,y:hdrY,w:W-M*2,h:0.36,fill:{color:C.strip},line:{color:C.border,width:0.5}});let hox=0.08;[['Ref',0.9],['Project Name',3.5],['PM',2.2],['Original Go-Live',1.5],['Revised Go-Live',1.5],['Days',0.9],['RAG',0.7]].forEach(([lbl,w])=>{glSlide.addText(lbl,{x:M+hox,y:hdrY+0.08,w:w,h:0.2,fontSize:8,bold:true,color:C.muted,margin:0});hox+=w;});goingLive.slice(0,10).forEach(({p,r,d,days},i)=>{const y=hdrY+0.36+i*0.56;const rag=(r?.rag||'none').toLowerCase();const daysLbl=days<0?`${Math.abs(days)}d overdue`:days===0?'Today!':days===1?'Tomorrow':`${days} days`;glSlide.addShape(pres.shapes.RECTANGLE,{x:M,y,w:W-M*2,h:0.52,fill:{color:i%2===0?C.white:C.strip},line:{color:C.border,width:0.3}});glSlide.addShape(pres.shapes.RECTANGLE,{x:M,y,w:0.05,h:0.52,fill:{color:rc(rag)},line:{color:rc(rag)}});let ox=0.12;[[tv(p.ref),0.9,C.mid,true],[tv(p.name)||'—',3.5,C.ink,true],[tv(r.pm||p.pm)||'—',2.2,C.slate,false],[fmtD(r.goLive),1.5,C.muted,false],[fmtD(r.revisedGoLive),1.5,C.blue,true],[daysLbl,0.9,days<0?C.red:C.green,true]].forEach(([txt,w,col,bold])=>{glSlide.addText(txt,{x:M+ox,y:y+0.13,w:w,h:0.28,fontSize:9,color:col,bold,margin:0});ox+=w;});glSlide.addShape(pres.shapes.RECTANGLE,{x:M+ox,y:y+0.1,w:0.65,h:0.32,fill:{color:rb(rag)},line:{color:rc(rag),width:0.5}});glSlide.addText(rl(rag),{x:M+ox,y:y+0.1,w:0.65,h:0.32,fontSize:8,bold:true,color:rc(rag),align:'center',valign:'middle',margin:0});});addFooter(glSlide,null,null);}}
+  // Per-project slides
+  for(const{project:p,report:r}of allSlides){
+    const slide=pres.addSlide();slide.background={color:C.white};const rag=(r?.rag||'none').toLowerCase();
+    slide.addShape(pres.shapes.RECTANGLE,{x:0,y:0,w:W,h:HDR,fill:{color:C.blue},line:{color:C.blue}});slide.addShape(pres.shapes.RECTANGLE,{x:0,y:HDR-0.07,w:W*0.6,h:0.07,fill:{color:C.light},line:{color:C.light}});slide.addShape(pres.shapes.RECTANGLE,{x:W*0.6,y:HDR-0.07,w:W*0.4,h:0.07,fill:{color:C.aqua},line:{color:C.aqua}});
+    slide.addShape(pres.shapes.RECTANGLE,{x:M,y:0.22,w:0.75,h:0.3,fill:{color:C.white},line:{color:C.white}});slide.addText('NHS',{x:M,y:0.22,w:0.75,h:0.3,fontSize:11,bold:true,color:C.blue,align:'center',valign:'middle',margin:0});slide.addText(orgName+' · Digital PMO',{x:M+0.85,y:0.22,w:7,h:0.3,fontSize:9,color:C.light,bold:true,charSpacing:1,valign:'middle',margin:0});
+    slide.addText(tv(p.ref),{x:M,y:0.57,w:8,h:0.26,fontSize:10,color:'9EC8E8',bold:true,charSpacing:2,margin:0});const nameFs=tv(p.name).length>55?16:tv(p.name).length>38?18:20;slide.addText(tv(p.name)||'Untitled',{x:M,y:0.8,w:8.8,h:0.58,fontSize:nameFs,color:C.white,bold:true,fontFace:'Georgia',margin:0});
+    if(r){slide.addShape(pres.shapes.ROUNDED_RECTANGLE,{x:W-2.65,y:0.28,w:2.25,h:0.56,fill:{color:rc(rag)},line:{color:rc(rag)},rectRadius:0.1});slide.addText(rl(rag),{x:W-2.65,y:0.28,w:2.25,h:0.56,fontSize:14,bold:true,color:C.white,align:'center',valign:'middle',margin:0});slide.addText(pStr(r),{x:W-2.65,y:0.9,w:2.25,h:0.26,fontSize:9,color:'AACCEE',align:'center',margin:0});}
+    if(!r){slide.addText('No report submitted for this project yet.',{x:M,y:2.5,w:W-M*2,h:1,fontSize:16,color:C.muted,align:'center',italic:true});addFooter(slide,p,r);continue;}
+    const stripY=HDR+0.02,stripH=0.52;slide.addShape(pres.shapes.RECTANGLE,{x:0,y:stripY,w:W,h:stripH,fill:{color:C.strip},line:{color:C.border}});
+    const people=[{lbl:'SRO',val:tv(r.sro)||'—'},{lbl:'CRO',val:tv(r.cro)||'—'},{lbl:'Project Manager',val:tv(r.pm||p.pm)||'—'},{lbl:'Initiation',val:fmtD(r.initDate)},{lbl:'Original Go-Live',val:fmtD(r.goLive)},{lbl:'Revised Go-Live',val:fmtD(r.revisedGoLive)},{lbl:'Completion',val:fmtD(r.completionDate)}];
+    const colW=W/people.length;people.forEach((pp,i)=>{if(i>0)slide.addShape(pres.shapes.LINE,{x:i*colW,y:stripY+0.06,w:0,h:stripH-0.12,line:{color:C.border,width:0.5}});slide.addText(pp.lbl,{x:i*colW+0.1,y:stripY+0.04,w:colW-0.12,h:0.17,fontSize:7,bold:true,color:C.muted,charSpacing:0.4,margin:0});slide.addText(pp.val,{x:i*colW+0.1,y:stripY+0.22,w:colW-0.12,h:0.22,fontSize:10,bold:true,color:C.ink,margin:0});});
+    const bY=stripY+stripH+0.08,bH=H-bY-0.42;const c1x=M,c2x=M+(W-M*2)*0.37,c3x=M+(W-M*2)*0.67;const c1w=(W-M*2)*0.35,c2w=(W-M*2)*0.28,c3w=W-M-c3x;
+    const addCell=(x,y,w,h,num,lbl,text)=>{slide.addShape(pres.shapes.RECTANGLE,{x,y,w,h,fill:{color:C.white},line:{color:C.border,width:0.5}});slide.addShape(pres.shapes.OVAL,{x:x+0.1,y:y+0.08,w:0.2,h:0.2,fill:{color:C.blue},line:{color:C.blue}});slide.addText(String(num),{x:x+0.1,y:y+0.08,w:0.2,h:0.2,fontSize:8,bold:true,color:C.white,align:'center',valign:'middle',margin:0});slide.addText(lbl.toUpperCase(),{x:x+0.36,y:y+0.08,w:w-0.46,h:0.2,fontSize:7,bold:true,color:C.mid,charSpacing:0.4,valign:'middle',margin:0});const ct=tv(text)||'';slide.addText(ct||'—',{x:x+0.1,y:y+0.32,w:w-0.2,h:h-0.38,fontSize:ct.length>300?8:ct.length>150?9:10,color:ct?C.ink:C.muted,italic:!ct,valign:'top',wrap:true,margin:0});};
+    const r1y=bY,r1h=bH*0.22,r2y=bY+r1h*1+0.06,r2h=bH*0.22,r3y=r2y+r2h+0.06,r3h=bH*0.24,r4y=r3y+r3h+0.06,r4h=bH-r1h-r2h-r3h-0.24;
+    addCell(c1x,r1y,c1w+c2w+0.06,r1h,2,'RAG Summary',r.ragSummary);addCell(c3x,r1y,c3w,r1h,3,'Key Escalations',r.escalations);
+    addCell(c1x,r2y,c1w,r2h,4,'Description & Objectives',r.description);addCell(c2x,r2y,c2w,r2h,5,'Benefits Summary',r.benefits);
+    const hh=(r2h-0.04)/2;addCell(c3x,r2y,c3w,hh,7,'Achievements',r.achievements);addCell(c3x,r2y+hh+0.04,c3w,hh,8,'Targets',r.targets);
+    slide.addShape(pres.shapes.RECTANGLE,{x:c1x,y:r3y,w:W-M*2,h:r3h,fill:{color:C.white},line:{color:C.border,width:0.5}});slide.addShape(pres.shapes.OVAL,{x:c1x+0.1,y:r3y+0.08,w:0.2,h:0.2,fill:{color:C.blue},line:{color:C.blue}});slide.addText('6',{x:c1x+0.1,y:r3y+0.08,w:0.2,h:0.2,fontSize:8,bold:true,color:C.white,align:'center',valign:'middle',margin:0});slide.addText('NEXT 2 MAJOR MILESTONES',{x:c1x+0.36,y:r3y+0.08,w:5,h:0.2,fontSize:7,bold:true,color:C.mid,charSpacing:0.4,valign:'middle',margin:0});
+    const msHdr=['','PHASE','ORIGINAL DATE','REVISED DATE','STATUS','DELAY EXPLANATION'].map(t=>({text:t,options:{bold:true,fill:{color:C.strip},color:C.muted,fontSize:8}}));
+    const msRow=(lbl,phase,orig,rev,mrag,delay)=>[{text:lbl,options:{bold:true,color:C.muted,fontSize:9}},{text:tv(phase)||'—',options:{fontSize:9,color:C.ink}},{text:fmtD(orig),options:{fontSize:9,color:C.ink}},{text:fmtD(rev),options:{fontSize:9,color:C.ink}},{text:(mrag||'none')==='none'?'—':mrag.toUpperCase(),options:{fontSize:9,bold:true,color:rc(mrag||'none'),fill:{color:rb(mrag||'none')}}},{text:tv(delay)||'—',options:{fontSize:9,color:C.slate}}];
+    slide.addTable([msHdr,msRow('Current',r.m1phase,r.m1orig,r.m1revised,r.m1rag,r.m1delay),msRow('Next',r.m2phase,r.m2orig,r.m2revised,r.m2rag,r.m2delay)],{x:c1x+0.08,y:r3y+0.32,w:W-M*2-0.16,h:r3h-0.38,colW:[0.9,2.5,1.3,1.3,1.0,5.55],border:{pt:0.5,color:C.border},fontSize:9,fontFace:'Calibri'});
+    const risks=(r.risks||[]).filter(rk=>tv(rk.desc));
+    if(risks.length&&r4h>0.4){slide.addShape(pres.shapes.RECTANGLE,{x:c1x,y:r4y,w:W-M*2,h:Math.max(r4h,0.5),fill:{color:C.white},line:{color:C.border,width:0.5}});slide.addShape(pres.shapes.OVAL,{x:c1x+0.1,y:r4y+0.08,w:0.2,h:0.2,fill:{color:C.blue},line:{color:C.blue}});slide.addText('9',{x:c1x+0.1,y:r4y+0.08,w:0.2,h:0.2,fontSize:8,bold:true,color:C.white,align:'center',valign:'middle',margin:0});slide.addText('KEY DELIVERY RISKS & ISSUES',{x:c1x+0.36,y:r4y+0.08,w:5,h:0.2,fontSize:7,bold:true,color:C.mid,charSpacing:0.4,valign:'middle',margin:0});const rkHdr=['#','DESCRIPTION','TYPE','MITIGATION','OWNER','RAG'].map(t=>({text:t,options:{bold:true,fill:{color:C.strip},color:C.muted,fontSize:8}}));const rkRows=risks.slice(0,5).map((rk,i)=>{const rrag=(rk.rag||'none').toLowerCase();return[{text:String(i+1),options:{bold:true,color:C.muted,fontSize:9,align:'center'}},{text:tv(rk.desc),options:{fontSize:9,color:C.ink}},{text:tv(rk.type)||'Risk',options:{fontSize:9,color:C.slate}},{text:tv(rk.mitigation)||'—',options:{fontSize:9,color:C.slate}},{text:tv(rk.owner)||'—',options:{fontSize:9,color:C.slate}},{text:rrag==='none'?'—':rrag.toUpperCase(),options:{fontSize:9,bold:true,color:rc(rrag),fill:{color:rb(rrag)}}}];});slide.addTable([rkHdr,...rkRows],{x:c1x+0.08,y:r4y+0.32,w:W-M*2-0.16,h:Math.max(r4h-0.38,0.3),colW:[0.4,3.2,0.8,3.2,1.5,0.75],border:{pt:0.5,color:C.border},fontSize:9,fontFace:'Calibri'});}
+    addFooter(slide,p,r);
+  }
+  // Filename
+  let filename;
+  if(allSlides.length===1){const sp=allSlides[0].project,sr=allSlides[0].report;const rawDate=(sr&&sr.reportDate)?sr.reportDate:new Date().toISOString().slice(0,10);const datePart=rawDate.slice(0,10).replace(/-/g,'.');const safe=str=>str.replace(/[\\/:*?"<>|]/g,'').trim();filename=datePart+' '+safe(tv(sp.ref))+' '+safe(tv(sp.name))+' - Highlight Report.pptx';}
+  else{const datePart=new Date().toISOString().slice(0,10).replace(/-/g,'.');filename=datePart+' '+(selectedBoard||'PMO')+' Highlight Reports ('+allSlides.length+' projects).pptx';}
+  await pres.writeFile({fileName:filename});
+  showToast('✓ Downloaded: '+filename);
+}
+
+// ═══════ KEYBOARD + SWIPE ═══════
+document.addEventListener('keydown',e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key==='s'){e.preventDefault();if(curProjectId&&curReportId)saveReport();}
+  if(e.key==='Escape'){document.querySelectorAll('.overlay.open').forEach(m=>m.classList.remove('open'));if(document.getElementById('ssOverlay').classList.contains('active'))closeSlideshow();}
+  if(document.getElementById('ssOverlay').classList.contains('active')){if(e.key==='ArrowRight'||e.key==='ArrowDown')ssNav(1);if(e.key==='ArrowLeft'||e.key==='ArrowUp')ssNav(-1);}
+});
+window.addEventListener('beforeunload',()=>{if(dirty&&curProjectId&&curReportId)saveCurrentSilent();});
+let swX=null;
+document.getElementById('ssCanvas').addEventListener('touchstart',e=>swX=e.touches[0].clientX,{passive:true});
+document.getElementById('ssCanvas').addEventListener('touchend',e=>{if(swX===null)return;const dx=e.changedTouches[0].clientX-swX;if(Math.abs(dx)>50)ssNav(dx<0?1:-1);swX=null;},{passive:true});
+
+// ═══════ INIT ═══════
+populatePeriodDropdowns();
+renderDashboard();
+renderProjectList();
+</script>
+</body>
+</html>
